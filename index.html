@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life365 Routine</title><meta name="theme-color" content="#06322f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#14705f,#04211f 70%) fixed;padding:0 0 90px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#14705f,#04211f 70%) fixed;padding:0 0 140px}
 .w{max-width:560px;margin:auto;padding:14px}
 h1{font-size:22px;margin:8px 0 14px;text-shadow:0 3px 0 #0006}h1 i{color:#ffc83d;font-style:normal}
 .b{border:0;font:inherit;font-weight:700;border-radius:14px;padding:10px 14px;color:#10302c;background:linear-gradient(#ffe38a,#ffc83d);box-shadow:0 5px 0 #c98a00,0 10px 16px #0006}
@@ -17,14 +17,18 @@ h1{font-size:22px;margin:8px 0 14px;text-shadow:0 3px 0 #0006}h1 i{color:#ffc83d
 .k{width:46px;height:46px;border:0;border-radius:50%;font-size:22px;font-weight:900;color:#fff}
 .y{background:#16c784;box-shadow:0 5px 0 #0b7d54}.x{background:#ff4d5e;box-shadow:0 5px 0 #a2202e}
 .o{filter:grayscale(1);opacity:.4}.k:active{transform:translateY(4px)}
-.f{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:10px 12px 14px;background:#04211fee}
+.f{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:10px 10px 14px;background:#04211ff2}
+.f .b{padding:9px 11px;font-size:13px}
+#tt{position:fixed;left:50%;top:14px;transform:translate(-50%,-120px);width:90%;max-width:500px;background:#fff;color:#10302c;font-weight:700;padding:12px 16px;border-radius:14px;box-shadow:0 6px 0 #0005;transition:transform .3s;z-index:9;text-align:center}
+#tt.s{transform:translate(-50%,0)}
 </style></head>
-<body><div class="w"><h1>Life<i>365</i> Routine</h1><button class="b" id="in" hidden>Install app</button>
+<body><div id="tt"></div><div class="w"><h1>Life<i>365</i> Routine</h1><button class="b" id="in" hidden>Install app</button>
 <div class="h"><b id="p">0%</b> <span id="s"></span><div class="pb"><div id="pg"></div></div></div>
 <div class="n"><button class="b g" id="pv">‹</button><span id="dt"></span><button class="b g" id="nx">›</button></div>
 <div id="l"></div></div>
-<div class="f"><button class="b" id="td">Today</button><button class="b g" id="bk">Backup</button><button class="b g" id="rs">Restore</button><input type="file" id="fl" accept=".json" hidden></div>
+<div class="f"><button class="b" id="td">Today</button><button class="b" id="al">🔔 Alarm</button><button class="b g" id="gs">☁ Google Save</button><button class="b g" id="gl">☁ Google Load</button><button class="b g" id="bk">📁 File Save</button><button class="b g" id="rs">📁 File Load</button><input type="file" id="fl" accept=".json" hidden></div>
 <script>
+const G="PASTE_CLIENT_ID_HERE";
 const T=`d0|🌅 Wake up, Miswak & Wudu · 10 min|05:00|Personality
 d1|🕌 Tahajjud / Nafl · 15 min|05:10|Deen
 d2|🏋️ Light Exercise · 15 min|05:25|Health
@@ -65,6 +69,7 @@ if(!S||!S.tasks)S={tasks:T,marks:{"2026-12-05|d0":"missed"},types:{"2026-12-05":
 let day=new Date();day.setHours(12);
 const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+function toast(m,ms){const t=$("tt");t.textContent=m;t.classList.add("s");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("s"),ms||2500)}
 function mk(id,v){const k=dk(day)+"|"+id;S.marks[k]==v?delete S.marks[k]:S.marks[k]=v;sv();R()}
 function R(){const d=dk(day);let dn=0,ms=0;
 const h=S.tasks.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(t=>{const m=S.marks[d+"|"+t.id];if(m=="done")dn++;if(m=="missed")ms++;
@@ -72,14 +77,48 @@ return `<div class="t ${m=="done"?"d":m?"m":""}" style="--c:${C[t.cat]||"#13b27a
 const n=S.tasks.length,p=Math.round(dn/n*100);
 $("l").innerHTML=h;$("p").textContent=p+"%";$("pg").style.width=p+"%";$("s").textContent=dn+" of "+n+" done · "+ms+" missed";
 $("dt").textContent=day.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+function load(j){if(!j||!j.tasks||!j.marks)throw 0;S={tasks:j.tasks,marks:j.marks,types:j.types||{},reasons:j.reasons||{},lead:j.lead||"5",version:2};sv();R()}
 $("pv").onclick=()=>{day.setDate(day.getDate()-1);R()};
 $("nx").onclick=()=>{day.setDate(day.getDate()+1);R()};
 $("td").onclick=()=>{day=new Date();day.setHours(12);R()};
 $("bk").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="life365-backup-"+dk(new Date())+".json";a.click()};
 $("rs").onclick=()=>$("fl").click();
-$("fl").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.tasks||!j.marks)throw 0;S={tasks:j.tasks,marks:j.marks,types:j.types||{},reasons:j.reasons||{},lead:j.lead||"5",version:2};sv();R();alert("Backup restored")}catch(x){alert("Not a Life365 backup file")}};r.readAsText(f)};
+$("fl").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result));toast("Backup restore ho gaya ✓")}catch(x){toast("Ye Life365 backup file nahi hai")}};r.readAsText(f)};
+/* ---- Alarm ---- */
+let ac;
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.45;g.gain.setValueAtTime(.4,t);g.gain.setValueAtTime(0,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
+function ab(){$("al").textContent=localStorage.getItem("l365a")=="1"?"🔔 Alarm ON":"🔕 Alarm OFF"}
+$("al").onclick=()=>{const on=localStorage.getItem("l365a")=="1";if(on){localStorage.setItem("l365a","0");ab();return}
+localStorage.setItem("l365a","1");ab();beep();
+if("Notification"in window&&Notification.permission!="granted")Notification.requestPermission().then(p=>{if(p!="granted")toast("Notification allow karo, warna sirf banner dikhega",4000)});
+toast("Alarm ON: har task se 5 min pehle bajega",3000)};
+function ring(t,df){const m=t.name+(df>0?" · "+df+" min me":" · abhi");toast("⏰ "+m,9000);beep();if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);
+if("Notification"in window&&Notification.permission=="granted"&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification("Life365 · "+t.time,{body:m,icon:"icon-192.png",badge:"icon-192.png",vibrate:[300,150,300,150,300],tag:t.id,renotify:true}))}
+function chk(){if(localStorage.getItem("l365a")!="1")return;const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n);let f={};try{f=JSON.parse(localStorage.getItem("l365n"))||{}}catch(e){}
+if(f.d!=d)f={d,i:[]};
+S.tasks.forEach(t=>{const p=t.time.split(":"),df=p[0]*60+ +p[1]-nm;if(df<=5&&df>-1&&!f.i.includes(t.id)){f.i.push(t.id);if(S.marks[d+"|"+t.id]!="done")ring(t,df)}});
+localStorage.setItem("l365n",JSON.stringify(f))}
+setInterval(chk,20000);document.addEventListener("visibilitychange",chk);
+/* ---- Google Drive backup ---- */
+let tk,tc;
+function gjs(cb){if(window.google&&google.accounts)return cb();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=cb;s.onerror=()=>toast("Internet chahiye");document.head.appendChild(s)}
+function auth(cb){if(G.indexOf("PASTE")==0){toast("Pehle code me Google Client ID daalo",4000);return}
+gjs(()=>{if(!tc)tc=google.accounts.oauth2.initTokenClient({client_id:G,scope:"https://www.googleapis.com/auth/drive.appdata",callback:r=>{if(r.access_token){tk=r.access_token;localStorage.setItem("l365g","1");cb()}else toast("Google login nahi hua")}});tc.requestAccessToken()})}
+const H=()=>({Authorization:"Bearer "+tk});
+async function fid(){const r=await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+encodeURIComponent("name='life365.json'")+"&fields=files(id)",{headers:H()});if(!r.ok)throw 0;const j=await r.json();return j.files&&j.files[0]&&j.files[0].id}
+async function up(){try{const id=await fid(),body=JSON.stringify(S);let r;
+if(id)r=await fetch("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media",{method:"PATCH",headers:{...H(),"Content-Type":"application/json"},body});
+else{const b="l365b",m="--"+b+"\r\nContent-Type: application/json\r\n\r\n"+JSON.stringify({name:"life365.json",parents:["appDataFolder"]})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+body+"\r\n--"+b+"--";
+r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",{method:"POST",headers:{...H(),"Content-Type":"multipart/related; boundary="+b},body:m})}
+if(!r.ok)throw 0;localStorage.setItem("l365d",dk(new Date()));toast("Google backup ho gaya ✓")}catch(e){toast("Backup fail hua, dobara try karo")}}
+async function dl(){try{const id=await fid();if(!id){toast("Google me abhi backup nahi mila");return}
+const r=await fetch("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media",{headers:H()});if(!r.ok)throw 0;load(await r.json());toast("Google se data wapas aa gaya ✓")}catch(e){toast("Restore fail hua, dobara try karo")}}
+$("gs").onclick=()=>auth(up);
+$("gl").onclick=()=>auth(dl);
+document.addEventListener("pointerdown",()=>{if(localStorage.getItem("l365g")&&localStorage.getItem("l365d")!=dk(new Date()))auth(up)},{once:true});
+/* ---- Install ---- */
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("in").hidden=false});
 $("in").onclick=()=>{dp&&dp.prompt();$("in").hidden=true};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-R();
+ab();R();chk();
 </script></body></html>
