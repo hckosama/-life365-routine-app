@@ -1,32 +1,51 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life365 Routine</title><meta name="theme-color" content="#06322f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#14705f,#04211f 70%) fixed;padding:0 0 140px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 20% 0,#1a8a76,#0a4a42 45%,#04211f 100%) fixed;padding:0 0 40px}
 .w{max-width:560px;margin:auto;padding:14px}
-h1{font-size:22px;margin:8px 0 14px;text-shadow:0 3px 0 #0006}h1 i{color:#ffc83d;font-style:normal}
-.b{border:0;font:inherit;font-weight:700;border-radius:14px;padding:10px 14px;color:#10302c;background:linear-gradient(#ffe38a,#ffc83d);box-shadow:0 5px 0 #c98a00,0 10px 16px #0006}
-.b:active{transform:translateY(4px);box-shadow:0 1px 0 #c98a00}
-.g{color:#fff;background:linear-gradient(#2aa593,#117064);box-shadow:0 5px 0 #08463e,0 10px 16px #0006}
-.h{padding:16px;border-radius:26px;background:linear-gradient(160deg,#1b8a77,#0d5148);box-shadow:0 8px 0 #06332e,0 16px 28px #0006,inset 0 2px 0 #fff4}
-.h b{font-size:34px;text-shadow:0 3px 0 #0006}
-.pb{height:14px;border-radius:9px;background:#0005;margin-top:10px;overflow:hidden}.pb div{height:100%;width:0;background:#ffc83d;transition:width .4s}
-.n{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px;gap:8px;font-weight:700;text-align:center}
-.t{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px;border-radius:20px;color:#10302c;background:linear-gradient(#fffdf4,#eef5ee);border-left:8px solid var(--c);box-shadow:0 6px 0 #0005,0 12px 18px #0005}
-.t.d{background:linear-gradient(#e4fff1,#c4f3dc)}.t.m{background:linear-gradient(#fff0f1,#ffd5d9)}
-.t u{text-decoration:none;font-size:12px;font-weight:800;color:#fff;background:var(--c);padding:5px 8px;border-radius:9px}
-.t p{flex:1;margin:0;font-weight:700;font-size:15px}.t.d p{text-decoration:line-through;opacity:.65}
-.k{width:46px;height:46px;border:0;border-radius:50%;font-size:22px;font-weight:900;color:#fff}
-.y{background:#16c784;box-shadow:0 5px 0 #0b7d54}.x{background:#ff4d5e;box-shadow:0 5px 0 #a2202e}
-.o{filter:grayscale(1);opacity:.4}.k:active{transform:translateY(4px)}
-.f{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:10px 10px 14px;background:#04211ff2}
-.f .b{padding:9px 11px;font-size:13px}
-#tt{position:fixed;left:50%;top:14px;transform:translate(-50%,-120px);width:90%;max-width:500px;background:#fff;color:#10302c;font-weight:700;padding:12px 16px;border-radius:14px;box-shadow:0 6px 0 #0005;transition:transform .3s;z-index:9;text-align:center}
+h1{font-size:21px;margin:6px 0 10px;text-shadow:0 2px 0 #0005}h1 i{color:#ffc83d;font-style:normal}
+.b{border:0;font:inherit;font-weight:700;font-size:14px;border-radius:13px;padding:9px 12px;color:#10302c;background:linear-gradient(#ffe38a,#ffc83d);box-shadow:0 3px 0 #c98a0099,0 6px 10px #0004}
+.b:active{transform:translateY(2px);box-shadow:0 1px 0 #c98a0099}
+.g{color:#fff;background:linear-gradient(#2fb3a0,#149082);box-shadow:0 3px 0 #08463e99,0 6px 10px #0004}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar .b{flex:1;white-space:nowrap}
+.gl{background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 20px #0003}
+.ck{padding:14px;border-radius:22px;text-align:center}.ck b{font-size:38px;letter-spacing:1px;display:block;text-shadow:0 3px 0 #0004}.ck span{opacity:.85;font-size:13px}
+.h{padding:14px;border-radius:22px;margin-top:10px}.h b{font-size:28px}
+.pb{height:12px;border-radius:9px;background:#0004;margin-top:8px;overflow:hidden}.pb div{height:100%;width:0;background:#ffc83d;transition:width .4s}
+.up{margin:10px 0 4px;padding:11px 14px;border-radius:18px;background:linear-gradient(#ffd966,#ffb020);color:#10302c;font-weight:700;line-height:1.4;box-shadow:0 4px 0 #a86f0099,0 8px 14px #0004}
+.up small{display:block;font-weight:600;opacity:.75}
+.n{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;gap:8px;font-weight:700;text-align:center}.n span{flex:1}
+.lg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:12px;margin:0 0 12px}
+.lg span{display:flex;align-items:center;gap:4px}.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.t{margin:0 0 14px;padding:12px;border-radius:20px;border-left:8px solid var(--c)}
+.t.d{background:rgba(22,199,132,.25)}.t.m{background:rgba(255,77,94,.25)}
+.r{display:flex;align-items:center;gap:8px}
+.t u{text-decoration:none;font-size:12px;font-weight:800;color:#fff;background:var(--c);padding:5px 7px;border-radius:9px}
+.t p{flex:1;margin:0;font-weight:700;font-size:15px}.t.d p{text-decoration:line-through;opacity:.7}
+.e{border:0;background:#fff3;color:#fff;border-radius:10px;width:32px;height:32px;font-size:15px}
+.k{width:42px;height:42px;border:0;border-radius:50%;font-size:20px;font-weight:900;color:#fff}
+.y{background:#16c784;box-shadow:0 3px 0 #0b7d5499,0 5px 8px #0003}.x{background:#ff4d5e;box-shadow:0 3px 0 #a2202e99,0 5px 8px #0003}
+.o{filter:grayscale(1);opacity:.4}.k:active{transform:translateY(2px)}
+.mt{margin:10px 0 4px;font-size:12px;font-weight:700;opacity:.85}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:4px;border-radius:10px;margin-bottom:4px;border:1px solid var(--w)}
+.c{height:24px;border-radius:5px;font-size:10px;font-weight:700;display:grid;place-items:center;color:#fff;border:2px solid var(--w)}
+.c.G{background:#16c784}.c.Rr{background:#ff4d5e}.c.Y{background:#ffc83d;color:#10302c}.c.F{background:rgba(255,255,255,.15);color:#fffb}
+.c.s{outline:2px solid #fff;outline-offset:1px}
+#tt{position:fixed;left:50%;top:14px;transform:translate(-50%,-130px);width:90%;max-width:500px;background:#fff;color:#10302c;font-weight:700;padding:12px 16px;border-radius:14px;box-shadow:0 6px 0 #0004;transition:transform .3s;z-index:30;text-align:center}
 #tt.s{transform:translate(-50%,0)}
+.md{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:16px}.md[hidden]{display:none}
+.bx{width:100%;max-width:380px;padding:18px;border-radius:22px;background:#0c4a43;border:1px solid #fff4}
+.bx h3{margin:0 0 12px}.bx input,.bx select{width:100%;margin:0 0 10px;padding:12px;border-radius:12px;border:0;font:inherit;font-size:16px}
+.bx .row{display:flex;gap:8px}.bx .row .b{flex:1}.rd{background:linear-gradient(#ff7b88,#ff4d5e);color:#fff}
 </style></head>
-<body><div id="tt"></div><div class="w"><h1>Life<i>365</i> Routine</h1><button class="b" id="in" hidden>Install app</button>
-<div class="h"><b id="p">0%</b> <span id="s"></span><div class="pb"><div id="pg"></div></div></div>
+<body><div id="tt"></div><div class="w"><h1>Life<i>365</i> Routine</h1>
+<div class="bar"><button class="b" id="nt">＋ New task</button><button class="b g" id="mu"></button><button class="b g" id="gb"></button></div>
+<div class="ck gl"><b id="cb"></b><span id="cd"></span></div>
+<div class="h gl"><b id="p">0%</b> <span id="s"></span><div class="pb"><div id="pg"></div></div></div>
+<div class="up" id="up"></div>
 <div class="n"><button class="b g" id="pv">‹</button><span id="dt"></span><button class="b g" id="nx">›</button></div>
+<div class="lg"><span><i style="background:#16c784"></i>Done</span><span><i style="background:#ff4d5e"></i>Missed</span><span><i style="background:#ffc83d"></i>Pending</span><span><i style="background:#ffffff40"></i>Aage ke din</span></div>
 <div id="l"></div></div>
-<div class="f"><button class="b" id="td">Today</button><button class="b" id="al">🔔 Alarm</button><button class="b g" id="gs">☁ Google Save</button><button class="b g" id="gl">☁ Google Load</button><button class="b g" id="bk">📁 File Save</button><button class="b g" id="rs">📁 File Load</button><input type="file" id="fl" accept=".json" hidden></div>
+<div class="md" id="md" hidden><div class="bx"><h3 id="mh"></h3><input id="mn" placeholder="Task ka naam"><input type="time" id="mtm"><select id="mc"><option>Deen</option><option>Money</option><option>Health</option><option>Personality</option></select><div class="row"><button class="b" id="ms">Save</button><button class="b g" id="mx">Cancel</button><button class="b rd" id="mdl">Delete</button></div></div></div>
 <script>
 const G="PASTE_CLIENT_ID_HERE";
 const T=`d0|🌅 Wake up, Miswak & Wudu · 10 min|05:00|Personality
@@ -63,62 +82,91 @@ d30|📘 Islamic Book / Self-Reflection · 20 min|21:00|Deen
 d31|📵 Switch Off Mobile Completely|21:00|Personality
 d32|🧴 Night Self-Care · 20 min|21:20|Personality
 d33|😴 Sleep|22:00|Health`.split("\n").map(r=>{r=r.split("|");return{id:r[0],name:r[1],time:r[2],cat:r[3],days:"all",order:+r[0].slice(1)}});
-const C={Deen:"#13b27a",Money:"#e89a00",Health:"#ff5d73",Personality:"#8b6cff"},K="life365_v2",$=i=>document.getElementById(i);
+const C={Deen:"#13b27a",Money:"#e89a00",Health:"#ff5d73",Personality:"#8b6cff"},WC=["#4aa3ff","#b07cff","#ff7eb6","#35d0c2","#f08a5d"],K="life365_v2",$=i=>document.getElementById(i);
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!S||!S.tasks)S={tasks:T,marks:{"2026-12-05|d0":"missed"},types:{"2026-12-05":"normal"},reasons:{},lead:"5",version:2};
+if(!S||!S.tasks)S={tasks:T,marks:{"2026-12-05|d0":"missed"},types:{"2026-12-05":"normal"},reasons:{},lead:"5",version:2,ts:0};
 let day=new Date();day.setHours(12);
-const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const p2=n=>String(n).padStart(2,"0"),dk=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),mn=s=>{const p=s.split(":");return p[0]*60+ +p[1]},hm=()=>{const n=new Date();return p2(n.getHours())+":"+p2(n.getMinutes())};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const lg=()=>localStorage.getItem("l365g")=="1",mu=()=>localStorage.getItem("l365m")=="1";
+let dirty=0;
+function sv(keep){if(!keep)S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+if(!keep&&lg()){if(tk&&Date.now()<tx){clearTimeout(sv.h);sv.h=setTimeout(()=>up().then(()=>st("☁ "+hm())).catch(()=>st("☁ Retry")),3000)}else dirty=1}}
 function toast(m,ms){const t=$("tt");t.textContent=m;t.classList.add("s");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("s"),ms||2500)}
-function mk(id,v){const k=dk(day)+"|"+id;S.marks[k]==v?delete S.marks[k]:S.marks[k]=v;sv();R()}
-function R(){const d=dk(day);let dn=0,ms=0;
-const h=S.tasks.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(t=>{const m=S.marks[d+"|"+t.id];if(m=="done")dn++;if(m=="missed")ms++;
-return `<div class="t ${m=="done"?"d":m?"m":""}" style="--c:${C[t.cat]||"#13b27a"}"><u>${t.time}</u><p>${t.name}</p><button class="k x ${m=="done"?"o":""}" onclick="mk('${t.id}','missed')">✗</button><button class="k y ${m=="missed"?"o":""}" onclick="mk('${t.id}','done')">✓</button></div>`}).join("");
-const n=S.tasks.length,p=Math.round(dn/n*100);
+function mk(id,v){const k=dk(day)+"|"+id;S.marks[k]==v?delete S.marks[k]:S.marks[k]=v;sv();R();U()}
+function gd(n){day.setDate(n);R()}
+function R(){const d=dk(day),y=day.getFullYear(),mo=day.getMonth(),nd=new Date(y,mo+1,0).getDate(),td=dk(new Date()),mname=day.toLocaleDateString(undefined,{month:"long",year:"numeric"});let dn=0,ms=0;
+const h=S.tasks.slice().sort((a,b)=>a.time.localeCompare(b.time)||a.order-b.order).map(t=>{const m=S.marks[d+"|"+t.id];if(m=="done")dn++;if(m=="missed")ms++;
+let g="";for(let w=0;w<5;w++){const a=w*7+1;if(a>nd)break;let c="";for(let i=a;i<=Math.min(a+6,nd);i++){const k=y+"-"+p2(mo+1)+"-"+p2(i),v=S.marks[k+"|"+t.id],cl=v=="done"?"G":v=="missed"?"Rr":k<=td?"Y":"F";c+=`<div class="c ${cl}${k==d?" s":""}" onclick="gd(${i})">${i}</div>`}
+g+=`<div class="wk" style="--w:${WC[w]};background:${WC[w]}30">${c}</div>`}
+return `<div class="t gl ${m=="done"?"d":m?"m":""}" style="--c:${C[t.cat]||"#13b27a"}"><div class="r"><u>${t.time}</u><p>${esc(t.name)}</p><button class="e" onclick="op('${t.id}')">✎</button><button class="k x ${m=="done"?"o":""}" onclick="mk('${t.id}','missed')">✗</button><button class="k y ${m=="missed"?"o":""}" onclick="mk('${t.id}','done')">✓</button></div><div class="mt">${mname}</div>${g}</div>`}).join("");
+const n=S.tasks.length,p=n?Math.round(dn/n*100):0;
 $("l").innerHTML=h;$("p").textContent=p+"%";$("pg").style.width=p+"%";$("s").textContent=dn+" of "+n+" done · "+ms+" missed";
 $("dt").textContent=day.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
-function load(j){if(!j||!j.tasks||!j.marks)throw 0;S={tasks:j.tasks,marks:j.marks,types:j.types||{},reasons:j.reasons||{},lead:j.lead||"5",version:2};sv();R()}
+function load(j,keep){if(!j||!j.tasks||!j.marks)throw 0;S={tasks:j.tasks,marks:j.marks,types:j.types||{},reasons:j.reasons||{},lead:j.lead||"5",version:2,ts:j.ts||0};sv(keep);R();U()}
 $("pv").onclick=()=>{day.setDate(day.getDate()-1);R()};
 $("nx").onclick=()=>{day.setDate(day.getDate()+1);R()};
-$("td").onclick=()=>{day=new Date();day.setHours(12);R()};
-$("bk").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="life365-backup-"+dk(new Date())+".json";a.click()};
-$("rs").onclick=()=>$("fl").click();
-$("fl").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result));toast("Backup restore ho gaya ✓")}catch(x){toast("Ye Life365 backup file nahi hai")}};r.readAsText(f)};
+$("dt").onclick=()=>{day=new Date();day.setHours(12);R()};
+/* ---- Add / edit / delete ---- */
+let ei=null;
+function op(id){ei=id;const t=id&&S.tasks.find(x=>x.id==id);$("mh").textContent=t?"Task edit karo":"Naya task";$("mn").value=t?t.name:"";$("mtm").value=t?t.time:"08:00";$("mc").value=t?t.cat:"Deen";$("mdl").style.display=t?"":"none";$("md").hidden=false}
+$("nt").onclick=()=>op(null);
+$("mx").onclick=()=>{$("md").hidden=true};
+$("ms").onclick=()=>{const n=$("mn").value.trim(),tm=$("mtm").value;if(!n||!tm){toast("Naam aur time dono daalo");return}
+if(ei){const t=S.tasks.find(x=>x.id==ei);t.name=n;t.time=tm;t.cat=$("mc").value}else S.tasks.push({id:"t"+Date.now(),name:n,time:tm,cat:$("mc").value,days:"all",order:S.tasks.length});
+sv();R();U();$("md").hidden=true};
+$("mdl").onclick=()=>{if(confirm("Ye task hata dein?")){S.tasks=S.tasks.filter(x=>x.id!=ei);sv();R();U();$("md").hidden=true}};
+/* ---- Clock ---- */
+let lr=dk(new Date());
+function tick(){const n=new Date();$("cb").textContent=n.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});$("cd").textContent=n.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+if(dk(n)!=lr){if(dk(day)==lr){day=new Date();day.setHours(12)}lr=dk(n);R();U()}}
+setInterval(tick,1000);tick();
+/* ---- Upcoming alarm box ---- */
+function U(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n);
+const L=S.tasks.slice().sort((a,b)=>a.time.localeCompare(b.time));
+let t=L.find(x=>mn(x.time)>=nm&&S.marks[d+"|"+x.id]!="done"),tm=false;
+if(!t){t=L[0];tm=true}
+if(!t){$("up").innerHTML="Koi task nahi";return}
+const at=Math.max(0,mn(t.time)-5),a=p2(Math.floor(at/60))+":"+p2(at%60),df=mn(t.time)-nm;
+$("up").innerHTML="⏰ Agla alarm: <b>"+(tm?"Kal ":"")+a+"</b><small>"+esc(t.name)+" · "+t.time+(tm?"":(df<=0?" · abhi":" · "+df+" min baad"))+"</small>"}
 /* ---- Alarm ---- */
 let ac;
 function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.45;g.gain.setValueAtTime(.4,t);g.gain.setValueAtTime(0,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
-function ab(){$("al").textContent=localStorage.getItem("l365a")=="1"?"🔔 Alarm ON":"🔕 Alarm OFF"}
-$("al").onclick=()=>{const on=localStorage.getItem("l365a")=="1";if(on){localStorage.setItem("l365a","0");ab();return}
-localStorage.setItem("l365a","1");ab();beep();
-if("Notification"in window&&Notification.permission!="granted")Notification.requestPermission().then(p=>{if(p!="granted")toast("Notification allow karo, warna sirf banner dikhega",4000)});
-toast("Alarm ON: har task se 5 min pehle bajega",3000)};
-function ring(t,df){const m=t.name+(df>0?" · "+df+" min me":" · abhi");toast("⏰ "+m,9000);beep();if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);
-if("Notification"in window&&Notification.permission=="granted"&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification("Life365 · "+t.time,{body:m,icon:"icon-192.png",badge:"icon-192.png",vibrate:[300,150,300,150,300],tag:t.id,renotify:true}))}
-function chk(){if(localStorage.getItem("l365a")!="1")return;const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n);let f={};try{f=JSON.parse(localStorage.getItem("l365n"))||{}}catch(e){}
+function mb(){$("mu").textContent=mu()?"🔕 Silent":"🔔 Awaaz ON"}
+$("mu").onclick=()=>{localStorage.setItem("l365m",mu()?"0":"1");mb();if(!mu())beep()};
+function ring(t,df){const m=t.name+(df>0?" · "+df+" min me":" · abhi"),s=mu();toast("⏰ "+m,9000);if(!s){beep();if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}
+if("Notification"in window&&Notification.permission=="granted"&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification("Life365 · "+t.time,{body:m,icon:"icon-192.png",badge:"icon-192.png",vibrate:s?[]:[300,150,300,150,300],silent:s,tag:t.id,renotify:true}))}
+function chk(){U();const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n);let f={};try{f=JSON.parse(localStorage.getItem("l365n"))||{}}catch(e){}
 if(f.d!=d)f={d,i:[]};
-S.tasks.forEach(t=>{const p=t.time.split(":"),df=p[0]*60+ +p[1]-nm;if(df<=5&&df>-1&&!f.i.includes(t.id)){f.i.push(t.id);if(S.marks[d+"|"+t.id]!="done")ring(t,df)}});
+S.tasks.forEach(t=>{const df=mn(t.time)-nm;if(df<=5&&df>-1&&!f.i.includes(t.id)){f.i.push(t.id);if(S.marks[d+"|"+t.id]!="done")ring(t,df)}});
 localStorage.setItem("l365n",JSON.stringify(f))}
 setInterval(chk,20000);document.addEventListener("visibilitychange",chk);
-/* ---- Google Drive backup ---- */
-let tk,tc;
-function gjs(cb){if(window.google&&google.accounts)return cb();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=cb;s.onerror=()=>toast("Internet chahiye");document.head.appendChild(s)}
-function auth(cb){if(G.indexOf("PASTE")==0){toast("Pehle code me Google Client ID daalo",4000);return}
-gjs(()=>{if(!tc)tc=google.accounts.oauth2.initTokenClient({client_id:G,scope:"https://www.googleapis.com/auth/drive.appdata",callback:r=>{if(r.access_token){tk=r.access_token;localStorage.setItem("l365g","1");cb()}else toast("Google login nahi hua")}});tc.requestAccessToken()})}
+/* ---- Google Drive auto backup ---- */
+let tk,tx=0,tc,bz=0;
+const gid=()=>G.indexOf("PASTE")==0?localStorage.getItem("l365c"):G;
+function st(t){$("gb").textContent=t}
+function gjs(cb){if(window.google&&google.accounts)return cb();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=cb;s.onerror=()=>{bz=0;toast("Internet chahiye")};document.head.appendChild(s)}
+function auth(cb){const id=gid();if(!id)return;if(tk&&Date.now()<tx)return cb();
+gjs(()=>{tc=google.accounts.oauth2.initTokenClient({client_id:id,scope:"https://www.googleapis.com/auth/drive.appdata",
+callback:r=>{bz=0;if(r.access_token){tk=r.access_token;tx=Date.now()+3300000;localStorage.setItem("l365g","1");cb()}else toast("Google login nahi hua")},
+error_callback:()=>{bz=0}});tc.requestAccessToken({prompt:lg()?"":"consent"})})}
 const H=()=>({Authorization:"Bearer "+tk});
 async function fid(){const r=await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+encodeURIComponent("name='life365.json'")+"&fields=files(id)",{headers:H()});if(!r.ok)throw 0;const j=await r.json();return j.files&&j.files[0]&&j.files[0].id}
-async function up(){try{const id=await fid(),body=JSON.stringify(S);let r;
+async function up(id){if(id===undefined)id=await fid();const body=JSON.stringify(S);let r;
 if(id)r=await fetch("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media",{method:"PATCH",headers:{...H(),"Content-Type":"application/json"},body});
 else{const b="l365b",m="--"+b+"\r\nContent-Type: application/json\r\n\r\n"+JSON.stringify({name:"life365.json",parents:["appDataFolder"]})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+body+"\r\n--"+b+"--";
 r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",{method:"POST",headers:{...H(),"Content-Type":"multipart/related; boundary="+b},body:m})}
-if(!r.ok)throw 0;localStorage.setItem("l365d",dk(new Date()));toast("Google backup ho gaya ✓")}catch(e){toast("Backup fail hua, dobara try karo")}}
-async function dl(){try{const id=await fid();if(!id){toast("Google me abhi backup nahi mila");return}
-const r=await fetch("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media",{headers:H()});if(!r.ok)throw 0;load(await r.json());toast("Google se data wapas aa gaya ✓")}catch(e){toast("Restore fail hua, dobara try karo")}}
-$("gs").onclick=()=>auth(up);
-$("gl").onclick=()=>auth(dl);
-document.addEventListener("pointerdown",()=>{if(localStorage.getItem("l365g")&&localStorage.getItem("l365d")!=dk(new Date()))auth(up)},{once:true});
+if(!r.ok)throw 0;dirty=0}
+async function sync(){try{st("☁ Sync…");const id=await fid();
+if(id){const r=await fetch("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media",{headers:H()});if(!r.ok)throw 0;const c=await r.json();
+if((c.ts||0)>(S.ts||0)){load(c,1);toast("Google se aapka data wapas aaya ✓");st("☁ "+hm());return}}
+await up(id);st("☁ "+hm())}catch(e){st("☁ Retry");toast("Sync nahi hua, dobara tap karo")}}
+$("gb").onclick=()=>{if(!gid()){const v=prompt("Google Client ID paste karo (…apps.googleusercontent.com)");if(!v)return;localStorage.setItem("l365c",v.trim())}auth(sync)};
+let first=1;
+addEventListener("pointerdown",()=>{
+if(first){first=0;if("Notification"in window&&Notification.permission=="default")Notification.requestPermission();try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+if(lg()&&gid()&&Date.now()>tx&&!bz){bz=1;setTimeout(()=>{bz=0},15000);auth(sync)}});
 /* ---- Install ---- */
-let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("in").hidden=false});
-$("in").onclick=()=>{dp&&dp.prompt();$("in").hidden=true};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-ab();R();chk();
+st(lg()?"☁ Tap = sync":"☁ Google login");mb();R();chk();
 </script></body></html>
