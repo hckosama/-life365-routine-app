@@ -1,8 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life365 Routine</title><meta name="theme-color" content="#06322f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <style>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0d6efd">
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 20% 0,#1a8a76,#0a4a42 45%,#04211f 100%) fixed;padding:0 0 40px}
 .w{max-width:560px;margin:auto;padding:14px}
 h1{font-size:21px;margin:6px 0 10px;text-shadow:0 2px 0 #0005}h1 i{color:#ffc83d;font-style:normal}
@@ -18,7 +15,7 @@ h1{font-size:21px;margin:6px 0 10px;text-shadow:0 2px 0 #0005}h1 i{color:#ffc83d
 .up small{display:block;font-weight:600;opacity:.75}
 .n{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;gap:8px;font-weight:700;text-align:center}.n span{flex:1}
 .lg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:12px;margin:0 0 12px}
-.lg span{display:flex;align-items:center;gap:4px}.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.lg span{display:flex;align-items:center;gap:4px}.lg i{width:18px;height:10px;border-radius:6px;display:inline-block}
 .t{margin:0 0 14px;padding:12px;border-radius:20px;border-left:8px solid var(--c)}
 .t.d{background:rgba(22,199,132,.25)}.t.m{background:rgba(255,77,94,.25)}
 .r{display:flex;align-items:center;gap:8px}
@@ -29,10 +26,30 @@ h1{font-size:21px;margin:6px 0 10px;text-shadow:0 2px 0 #0005}h1 i{color:#ffc83d
 .y{background:#16c784;box-shadow:0 3px 0 #0b7d5499,0 5px 8px #0003}.x{background:#ff4d5e;box-shadow:0 3px 0 #a2202e99,0 5px 8px #0003}
 .o{filter:grayscale(1);opacity:.4}.k:active{transform:translateY(2px)}
 .mt{margin:10px 0 4px;font-size:12px;font-weight:700;opacity:.85}
-.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:4px;border-radius:10px;margin-bottom:4px;border:1px solid var(--w)}
-.c{height:24px;border-radius:5px;font-size:10px;font-weight:700;display:grid;place-items:center;color:#fff;border:2px solid var(--w)}
-.c.G{background:#16c784}.c.Rr{background:#ff4d5e}.c.Y{background:#ffc83d;color:#10302c}.c.F{background:rgba(255,255,255,.15);color:#fffb}
+/* ---- Calendar style grid ---- */
+.dh{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:0 4px;margin-bottom:3px}
+.dh span{text-align:center;font-size:9px;font-weight:800;opacity:.9;overflow:hidden;white-space:nowrap}
+.dh .fl{display:none}
+@media(min-width:600px){.dh .fl{display:inline}.dh .sh{display:none}.dh span{font-size:10px}}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:4px;border-radius:16px;margin-bottom:4px;border:1px solid var(--w)}
+/* ---- Tablet / capsule boxes ---- */
+.c{height:26px;border-radius:14px;font-size:10px;font-weight:800;display:grid;place-items:center;color:#fff;border:2px solid var(--w);
+background-image:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0) 55%,rgba(0,0,0,.18));box-shadow:inset 0 -2px 3px #0003,0 2px 0 #0004}
+.c.G{background-color:#16c784}.c.Rr{background-color:#ff4d5e}.c.Y{background-color:#ffc83d;color:#10302c}.c.F{background-color:rgba(255,255,255,.15);color:#fffb}
 .c.s{outline:2px solid #fff;outline-offset:1px}
+.c.z{visibility:hidden}
+/* ---- Monthly graph ---- */
+.gr{padding:14px;border-radius:22px;margin-top:6px}
+.gr h3{margin:0 0 4px;font-size:15px}
+.gm{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.gm b{font-size:30px;color:#ffc83d}.gm span{font-size:12px;opacity:.85}
+.gx{display:flex;gap:2px}
+.gc{flex:1;min-width:0;text-align:center;font-size:7px}
+.gv{height:10px;opacity:.85}
+.gb{height:90px;display:flex;align-items:flex-end;background:#0003;border-radius:5px;overflow:hidden}
+.gb div{width:100%;border-radius:4px 4px 0 0}
+.gn{margin-top:3px;opacity:.8}.gn.s{color:#ffc83d;font-weight:900;opacity:1}
+.gl2{display:flex;gap:10px;justify-content:center;font-size:11px;margin-top:10px;flex-wrap:wrap}
+.gl2 span{display:flex;align-items:center;gap:4px}.gl2 i{width:10px;height:10px;border-radius:3px;display:inline-block}
 #tt{position:fixed;left:50%;top:14px;transform:translate(-50%,-130px);width:90%;max-width:500px;background:#fff;color:#10302c;font-weight:700;padding:12px 16px;border-radius:14px;box-shadow:0 6px 0 #0004;transition:transform .3s;z-index:30;text-align:center}
 #tt.s{transform:translate(-50%,0)}
 .md{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:16px}.md[hidden]{display:none}
@@ -47,7 +64,8 @@ h1{font-size:21px;margin:6px 0 10px;text-shadow:0 2px 0 #0005}h1 i{color:#ffc83d
 <div class="up" id="up"></div>
 <div class="n"><button class="b g" id="pv">‹</button><span id="dt"></span><button class="b g" id="nx">›</button></div>
 <div class="lg"><span><i style="background:#16c784"></i>Done</span><span><i style="background:#ff4d5e"></i>Missed</span><span><i style="background:#ffc83d"></i>Pending</span><span><i style="background:#ffffff40"></i>Aage ke din</span></div>
-<div id="l"></div></div>
+<div id="l"></div>
+<div class="gr gl" id="gr"></div></div>
 <div class="md" id="md" hidden><div class="bx"><h3 id="mh"></h3><input id="mn" placeholder="Task ka naam"><input type="time" id="mtm"><select id="mc"><option>Deen</option><option>Money</option><option>Health</option><option>Personality</option></select><div class="row"><button class="b" id="ms">Save</button><button class="b g" id="mx">Cancel</button><button class="b rd" id="mdl">Delete</button></div></div></div>
 <script>
 const G="PASTE_CLIENT_ID_HERE";
@@ -86,6 +104,7 @@ d31|📵 Switch Off Mobile Completely|21:00|Personality
 d32|🧴 Night Self-Care · 20 min|21:20|Personality
 d33|😴 Sleep|22:00|Health`.split("\n").map(r=>{r=r.split("|");return{id:r[0],name:r[1],time:r[2],cat:r[3],days:"all",order:+r[0].slice(1)}});
 const C={Deen:"#13b27a",Money:"#e89a00",Health:"#ff5d73",Personality:"#8b6cff"},WC=["#4aa3ff","#b07cff","#ff7eb6","#35d0c2","#f08a5d"],K="life365_v2",$=i=>document.getElementById(i);
+const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.tasks)S={tasks:T,marks:{"2026-12-05|d0":"missed"},types:{"2026-12-05":"normal"},reasons:{},lead:"5",version:2,ts:0};
 let day=new Date();day.setHours(12);
@@ -98,14 +117,26 @@ if(!keep&&lg()){if(tk&&Date.now()<tx){clearTimeout(sv.h);sv.h=setTimeout(()=>up(
 function toast(m,ms){const t=$("tt");t.textContent=m;t.classList.add("s");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("s"),ms||2500)}
 function mk(id,v){const k=dk(day)+"|"+id;S.marks[k]==v?delete S.marks[k]:S.marks[k]=v;sv();R();U()}
 function gd(n){day.setDate(n);R()}
-function R(){const d=dk(day),y=day.getFullYear(),mo=day.getMonth(),nd=new Date(y,mo+1,0).getDate(),td=dk(new Date()),mname=day.toLocaleDateString(undefined,{month:"long",year:"numeric"});let dn=0,ms=0;
+function R(){const d=dk(day),y=day.getFullYear(),mo=day.getMonth(),nd=new Date(y,mo+1,0).getDate(),fd=new Date(y,mo,1).getDay(),td=dk(new Date()),mname=day.toLocaleDateString(undefined,{month:"long",year:"numeric"}),n=S.tasks.length;let dn=0,ms=0;
+/* weekday header row (Sunday..Saturday) */
+const hd='<div class="dh">'+DN.map(x=>`<span><b class="fl">${x}</b><b class="sh">${x.slice(0,3)}</b></span>`).join("")+"</div>";
+const rows=Math.ceil((fd+nd)/7);
 const h=S.tasks.slice().sort((a,b)=>a.time.localeCompare(b.time)||a.order-b.order).map(t=>{const m=S.marks[d+"|"+t.id];if(m=="done")dn++;if(m=="missed")ms++;
-let g="";for(let w=0;w<5;w++){const a=w*7+1;if(a>nd)break;let c="";for(let i=a;i<=Math.min(a+6,nd);i++){const k=y+"-"+p2(mo+1)+"-"+p2(i),v=S.marks[k+"|"+t.id],cl=v=="done"?"G":v=="missed"?"Rr":k<=td?"Y":"F";c+=`<div class="c ${cl}${k==d?" s":""}" onclick="gd(${i})">${i}</div>`}
-g+=`<div class="wk" style="--w:${WC[w]};background:${WC[w]}30">${c}</div>`}
+let g=hd;for(let w=0;w<rows;w++){let c="";for(let j=0;j<7;j++){const i=w*7+j-fd+1;if(i<1||i>nd){c+='<div class="c z"></div>';continue}
+const k=y+"-"+p2(mo+1)+"-"+p2(i),v=S.marks[k+"|"+t.id],cl=v=="done"?"G":v=="missed"?"Rr":k<=td?"Y":"F";c+=`<div class="c ${cl}${k==d?" s":""}" onclick="gd(${i})">${i}</div>`}
+g+=`<div class="wk" style="--w:${WC[w%5]};background:${WC[w%5]}30">${c}</div>`}
 return `<div class="t gl ${m=="done"?"d":m?"m":""}" style="--c:${C[t.cat]||"#13b27a"}"><div class="r"><u>${t.time}</u><p>${esc(t.name)}</p><button class="e" onclick="op('${t.id}')">✎</button><button class="k x ${m=="done"?"o":""}" onclick="mk('${t.id}','missed')">✗</button><button class="k y ${m=="missed"?"o":""}" onclick="mk('${t.id}','done')">✓</button></div><div class="mt">${mname}</div>${g}</div>`}).join("");
-const n=S.tasks.length,p=n?Math.round(dn/n*100):0;
+const p=n?Math.round(dn/n*100):0;
 $("l").innerHTML=h;$("p").textContent=p+"%";$("pg").style.width=p+"%";$("s").textContent=dn+" of "+n+" done · "+ms+" missed";
-$("dt").textContent=day.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+$("dt").textContent=day.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+/* monthly progress graph */
+let bars="",tot=0,den=0;
+for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i);let c=0;S.tasks.forEach(t=>{if(S.marks[k+"|"+t.id]=="done")c++});
+const pc=n?Math.round(c/n*100):0,past=k<=td;if(past){tot+=c;den+=n}
+const col=pc>=80?"#16c784":pc>=50?"#ffc83d":"#ff4d5e";
+bars+=`<div class="gc" onclick="gd(${i})"><div class="gv">${past&&pc?pc:""}</div><div class="gb"><div style="height:${pc}%;background:${col}"></div></div><div class="gn${k==d?" s":""}">${i}</div></div>`}
+const mp=den?Math.round(tot/den*100):0;
+$("gr").innerHTML=`<h3>📊 Mahine ka progress · ${mname}</h3><div class="gm"><b>${mp}%</b><span>${tot} of ${den} tasks done (aaj tak)</span></div><div class="gx">${bars}</div><div class="gl2"><span><i style="background:#16c784"></i>80%+</span><span><i style="background:#ffc83d"></i>50–79%</span><span><i style="background:#ff4d5e"></i>50% se kam</span></div>`}
 function load(j,keep){if(!j||!j.tasks||!j.marks)throw 0;S={tasks:j.tasks,marks:j.marks,types:j.types||{},reasons:j.reasons||{},lead:j.lead||"5",version:2,ts:j.ts||0};sv(keep);R();U()}
 $("pv").onclick=()=>{day.setDate(day.getDate()-1);R()};
 $("nx").onclick=()=>{day.setDate(day.getDate()+1);R()};
@@ -132,9 +163,16 @@ if(!t){t=L[0];tm=true}
 if(!t){$("up").innerHTML="Koi task nahi";return}
 const at=Math.max(0,mn(t.time)-5),a=p2(Math.floor(at/60))+":"+p2(at%60),df=mn(t.time)-nm;
 $("up").innerHTML="⏰ Agla alarm: <b>"+(tm?"Kal ":"")+a+"</b><small>"+esc(t.name)+" · "+t.time+(tm?"":(df<=0?" · abhi":" · "+df+" min baad"))+"</small>"}
-/* ---- Alarm ---- */
-let ac;
-function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.45;g.gain.setValueAtTime(.4,t);g.gain.setValueAtTime(0,t+.25);o.start(t);o.stop(t+.3)}}catch(e){}}
+/* ---- Alarm (3 different tones, har alarm pe agli tone) ---- */
+let ac,ti=0;
+const TN=[
+ {w:"sine",n:[[523,0,.22],[659,.25,.22],[784,.5,.22],[1047,.75,.45]]},          /* Tone 1: soft chime */
+ {w:"square",n:[[880,0,.2],[660,.25,.2],[880,.5,.2],[660,.75,.2],[880,1,.3]]},    /* Tone 2: two-tone siren */
+ {w:"triangle",n:[[988,0,.12],[988,.18,.12],[988,.36,.12],[1319,.6,.18],[1568,.85,.4]]} /* Tone 3: quick beeps + rise */
+];
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const P=TN[ti++%TN.length],b=ac.currentTime;
+P.n.forEach(x=>{const o=ac.createOscillator(),g=ac.createGain();o.type=P.w;o.frequency.value=x[0];o.connect(g);g.connect(ac.destination);const t=b+x[1];
+g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(P.w=="square"?.2:.4,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+x[2]);o.start(t);o.stop(t+x[2]+.05)})}catch(e){}}
 function mb(){$("mu").textContent=mu()?"🔕 Silent":"🔔 Awaaz ON"}
 $("mu").onclick=()=>{localStorage.setItem("l365m",mu()?"0":"1");mb();if(!mu())beep()};
 function ring(t,df){const m=t.name+(df>0?" · "+df+" min me":" · abhi"),s=mu();toast("⏰ "+m,9000);if(!s){beep();if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}
