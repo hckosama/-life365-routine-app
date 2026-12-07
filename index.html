@@ -82,7 +82,7 @@ input,select{width:100%;margin:4px 0 8px;padding:11px;border-radius:10px;border:
 <div class="sh" id="sh" hidden><div class="w">
 <div class="bar"><b style="flex:1;font-size:20px;align-self:center" data-i="menu"></b><button class="b" style="flex:0" onclick="menu(0)">✕</button></div>
 <div class="card"><b data-i="set"></b><div class="mu" data-i="theme"></div><div class="th" id="th"></div>
-<div class="bar"><button class="b" id="lb" onclick="setL()"></button><button class="b" id="fb" onclick="setF()"></button><button class="b" id="mu"></button></div><div class="bar"><button class="b" id="nb" onclick="askN()"></button><button class="b" id="cb2" onclick="clrToday()"></button></div>
+<div class="bar"><button class="b" id="lb" onclick="setL()"></button><button class="b" id="fb" onclick="setF()"></button><button class="b" id="mu"></button></div><div class="bar"><button class="b" id="nb" onclick="askN()"></button><button class="b" id="cb2" onclick="clrToday()"></button><button class="b" id="vb" onclick="S.vl=S.vl=='phone'?'app':'phone';sv();nbL()"></button></div>
 <div class="mu" data-i="tone"></div><div class="bar"><select id="tn" onchange="S.tone=+this.value;sv();beep()" style="flex:3;margin:0"></select><button class="b" onclick="beep()">▶</button></div></div>
 <div class="card"><b data-i="acc"></b><div class="bar"><button class="b" id="gb"></button></div>
 <div class="mu" data-i="nf"></div><input id="shu" placeholder="Google Sheet webhook URL">
@@ -149,7 +149,7 @@ if(!keep&&lg()){if(tk&&Date.now()<tx){clearTimeout(sv.h);sv.h=setTimeout(()=>up(
 function toast(m,ms){const t=$("tt");t.textContent=m;t.classList.add("s");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("s"),ms||2500)}
 /* ---- Language: [English, Hindi] ---- */
 let lang=S.lang||"hi";
-const D={menu:["Menu","मेनू"],set:["⚙️ Settings","⚙️ सेटिंग"],theme:["Theme","थीम"],tone:["Alarm tone (5 light · 5 loud) — tap ▶ to preview","अलार्म टोन (5 हल्की · 5 तेज़) — ▶ दबाकर सुनें"],lt:["Light","हल्की"],ld:["Loud","तेज़"],acc:["👤 Account & notifications","👤 अकाउंट और नोटिफिकेशन"],nf:["After Google login, alarms are sent to your Google Sheet","गूगल लॉगिन के बाद अलार्म आपकी Google Sheet में जाएगा"],rep:["📊 Reports","📊 रिपोर्ट"],rd:["Daily","रोज़"],rw:["Weekly","हफ़्ता"],rm:["Monthly","महीना"],tbl:["🗓 Tracker table","🗓 ट्रैकर टेबल"],leg:["✔ Done · ✖ Missed · yellow = pending · tap a box: ✔ → ✖ → empty","✔ पूरा · ✖ छूटा · पीला = बाकी · खाने पर टैप: ✔ → ✖ → खाली"],nt:["＋ New task","＋ नया काम"],pn:["Task name","काम का नाम"],save:["Save","सेव"],cancel:["Cancel","रद्द करें"],del:["Delete","हटाएँ"],tnew:["New task","नया काम"],tedit:["Edit task","काम बदलें"],need:["Enter both name and time","नाम और समय दोनों डालें"],delq:["Remove this task?","यह काम हटा दें?"],today:["📅 Today","📅 आज"],done:["done","पूरे"],missed:["missed","छूटे"],th:["Task / Habit","काम / आदत"],dn:["Done","पूरा"],empty:["Add your first task","पहला काम जोड़ें"],ry:["Day","दिन"],rmn:["Month","महीना"],ryr:["Year","साल"],gt:["Monthly progress","महीने का प्रोग्रेस"],gs:["tasks done (till today)","काम पूरे (आज तक)"],of:["of","में से"],up:["⏰ Upcoming task","⏰ आने वाला काम"],tom:["Tomorrow ","कल "],now:[" · now"," · अभी"],inm:[" · in {n} min"," · {n} मिनट बाद"],none:["No tasks","कोई काम नहीं"],skip:["Later","बाद में"],wl:["Log in with Google to back up your routine and get notifications.","गूगल से लॉगिन करें: रूटीन का बैकअप और नोटिफिकेशन मिलेंगे।"],gl:["☁ Google login","☁ गूगल लॉगिन"],gt2:["☁ Tap = sync","☁ टैप = सिंक"],snd1:["🔔 Sound ON","🔔 आवाज़ चालू"],snd0:["🔕 Silent","🔕 शांत"],ring:["{n} min left","{n} मिनट बाकी"],
+const D={menu:["Menu","मेनू"],set:["⚙️ Settings","⚙️ सेटिंग"],theme:["Theme","थीम"],tone:["Alarm tone (5 light · 5 loud) — tap ▶ to preview","अलार्म टोन (5 हल्की · 5 तेज़) — ▶ दबाकर सुनें"],lt:["Light","हल्की"],ld:["Loud","तेज़"],acc:["👤 Account & notifications","👤 अकाउंट और नोटिफिकेशन"],nf:["After Google login, alarms are sent to your Google Sheet","गूगल लॉगिन के बाद अलार्म आपकी Google Sheet में जाएगा"],rep:["📊 Reports","📊 रिपोर्ट"],rd:["Daily","रोज़"],rw:["Weekly","हफ़्ता"],rm:["Monthly","महीना"],tbl:["🗓 Tracker table","🗓 ट्रैकर टेबल"],leg:["✔ Done · ✖ Missed · yellow = pending · tap a box: ✔ → ✖ → empty","✔ पूरा · ✖ छूटा · पीला = बाकी · खाने पर टैप: ✔ → ✖ → खाली"],nt:["＋ New task","＋ नया काम"],pn:["Task name","काम का नाम"],save:["Save","सेव"],cancel:["Cancel","रद्द करें"],del:["Delete","हटाएँ"],tnew:["New task","नया काम"],tedit:["Edit task","काम बदलें"],need:["Enter both name and time","नाम और समय दोनों डालें"],delq:["Remove this task?","यह काम हटा दें?"],today:["📅 Today","📅 आज"],done:["done","पूरे"],missed:["missed","छूटे"],th:["Task / Habit","काम / आदत"],dn:["Done","पूरा"],empty:["Add your first task","पहला काम जोड़ें"],curl:["Now","अभी"],ve_na:["Allow microphone: Chrome → Site settings → Microphone","माइक की अनुमति दें: Chrome → साइट सेटिंग → माइक"],ve_net:["Voice needs internet (Chrome sends audio to Google). Check your connection or open in Chrome","आवाज़ पहचान को इंटरनेट चाहिए (Chrome ऑडियो Google को भेजता है)। इंटरनेट जाँचें या Chrome में खोलें"],ve_ns:["Heard nothing, tap mic and speak again","कुछ सुनाई नहीं दिया, माइक दबाकर फिर बोलें"],ve_ac:["No microphone found","माइक नहीं मिला"],ry:["Day","दिन"],rmn:["Month","महीना"],ryr:["Year","साल"],gt:["Monthly progress","महीने का प्रोग्रेस"],gs:["tasks done (till today)","काम पूरे (आज तक)"],of:["of","में से"],up:["⏰ Upcoming task","⏰ आने वाला काम"],tom:["Tomorrow ","कल "],now:[" · now"," · अभी"],inm:[" · in {n} min"," · {n} मिनट बाद"],none:["No tasks","कोई काम नहीं"],skip:["Later","बाद में"],wl:["Log in with Google to back up your routine and get notifications.","गूगल से लॉगिन करें: रूटीन का बैकअप और नोटिफिकेशन मिलेंगे।"],gl:["☁ Google login","☁ गूगल लॉगिन"],gt2:["☁ Tap = sync","☁ टैप = सिंक"],snd1:["🔔 Sound ON","🔔 आवाज़ चालू"],snd0:["🔕 Silent","🔕 शांत"],ring:["{n} min left","{n} मिनट बाकी"],
 vt:["Today's tasks: ","आज के काम: "],vn:["Next task {n} at {t}","अगला काम {n}, समय {t}"],vp:["Previous task {n} at {t}: {s}","पिछला काम {n}, समय {t}: {s}"],sd:["done","पूरा"],sm:["not done","पूरा नहीं"],vw:["Weakest: {n}, {p}%","सबसे कमज़ोर: {n}, {p}%"],vs:["Strongest: {n}, {p}%","सबसे मज़बूत: {n}, {p}%"],vr:["{l}: {d} of {t} done, {p}%","{l}: {t} में से {d} पूरे, {p}%"],vu:["Say: today's task, next, previous, weakest, strongest, daily / weekly / monthly report","बोलिए: आज का काम, अगला, पिछला, कमज़ोर, मज़बूत, रोज़ / हफ़्ते / महीने की रिपोर्ट"],vno:["Voice not supported on this device","इस डिवाइस में आवाज़ नहीं है"],verr:["Mic error: check permission and internet","माइक एरर: परमिशन और इंटरनेट जाँचें"],net:["Internet needed","इंटरनेट चाहिए"],gf:["Google login failed","गूगल लॉगिन नहीं हुआ"],gback:["Data restored from Google ✓","गूगल से डेटा वापस आया ✓"],gerr:["Sync failed, tap again","सिंक नहीं हुआ, दोबारा टैप करें"],gcid:["Paste Google Client ID","Google Client ID पेस्ट करें"],saved:["Saved ✓","सेव हुआ ✓"],nolog:["Login with Google first","पहले गूगल लॉगिन करें"],
 n:{blue:["Blue","नीला"],green:["Green","हरा"],red:["Red","लाल"],pink:["Pink","गुलाबी"],dark:["Dark","गहरा"],light:["Light","हल्का"]}};
 const L=()=>lang=="hi"?1:0;
@@ -236,7 +236,7 @@ if(dk(n)!=lr){lr=dk(n);sel=lr;vy=n.getFullYear();vm=n.getMonth();R();U()}}
 setInterval(tick,1000);
 /* ---- Upcoming: numeric sort by minutes, skips done tasks ---- */
 function nextT(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n),A=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time));
-let l=A.filter(x=>mn(x.time)>=nm),tm=false;if(!l.length){l=A;tm=true}return{l:l.slice(0,3),tm,nm}}
+let l=A.filter(x=>mn(x.time)>=nm),tm=false;if(!l.length){l=A;tm=true}return{l:l.slice(0,3),tm,nm,cur:A.filter(x=>mn(x.time)<=nm).pop()}}
 function U(){const o=nextT(),t=o.l[0],dk2=x=>S.marks[dk(new Date())+"|"+x.id]=="done"?"✔ ":"";if(!t){$("up").innerHTML=tr("none");return}
 const df=mn(t.time)-o.nm;
 $("up").innerHTML=`<small>${tr("up")}</small><span class="big">${o.tm?tr("tom"):""}${fm(t.time)}</span><div>${dk2(t)}${esc(t.name)}${o.tm?"":df<=0?tr("now"):tr("inm",{n:df})}</div>${o.l.length>1?`<div class="mu" style="margin-top:6px">${o.l.slice(1).map(x=>dk2(x)+fm(x.time)+" · "+esc(x.name)).join("<br>")}</div>`:""}`}
@@ -260,7 +260,7 @@ localStorage.setItem("l365n",JSON.stringify(f))}
 setInterval(chk,20000);document.addEventListener("visibilitychange",chk);
 /* ---- Notifications: persistent "upcoming" + native (Capacitor) scheduling ---- */
 function LN(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications}
-function showUp(){const o=nextT(),t=o.l[0];if(!t)return;const body=o.l.map(x=>fm(x.time)+" · "+x.name).join("\n"),key=body+o.tm,title=tr("up")+" · "+(o.tm?tr("tom"):"")+fm(t.time),P=LN();
+function showUp(){const o=nextT(),t=o.l[0];if(!t)return;const c=o.cur,body="⏰ "+tr("up")+(o.tm?" ("+tr("tom").trim()+")":"")+":\n"+o.l.map(x=>fm(x.time)+" · "+x.name).join("\n"),title=c?"▶ "+tr("curl")+" · "+fm(c.time)+" · "+c.name:"⏰ "+tr("up")+" · "+(o.tm?tr("tom"):"")+fm(t.time),key=title+body,P=LN();
 if(P){if(showUp.k==key)return;showUp.k=key;P.schedule({notifications:[{id:9999,title,body,largeBody:body,channelId:"up",ongoing:true,autoCancel:false,schedule:{at:new Date(Date.now()+1000)}}]}).catch(()=>{});return}
 if(!("Notification"in window)||Notification.permission!="granted"||!navigator.serviceWorker)return;
 navigator.serviceWorker.ready.then(async r=>{const ex=await r.getNotifications({tag:"upcoming"});if(ex.length&&showUp.k==key)return;showUp.k=key;r.showNotification(title,{body,icon:"icon-192.png",badge:"icon-192.png",tag:"upcoming",silent:true,requireInteraction:true})}).catch(()=>{})}
@@ -270,7 +270,7 @@ for(let i=0;i<10;i++)await P.createChannel({id:"tone"+i,name:TNM[i][0],importanc
 const pd=await P.getPending();if(pd.notifications.length)await P.cancel(pd);
 const A=[];let id=1;S.tasks.forEach(t=>{const m=mn(t.time);[m-5,m].forEach((x,j)=>{if(x<0)return;A.push({id:id++,title:"⏰ "+fm(t.time),body:t.name+(j?tr("now"):" · "+tr("ring",{n:5})),largeBody:t.name,channelId:"tone"+S.tone,schedule:{on:{hour:Math.floor(x/60),minute:x%60},repeats:true,allowWhileIdle:true}})})});
 await P.schedule({notifications:A});showUp.k=""}catch(e){}}
-function nbL(){$("cb2").textContent="🧹 "+(lang=="hi"?"आज के टिक हटाएँ":"Clear today's ticks");const g="Notification"in window&&Notification.permission=="granted";$("nb").textContent=(g?"✅ ":"🔔 ")+(lang=="hi"?(g?"नोटिफिकेशन चालू":"नोटिफिकेशन चालू करें"):(g?"Notifications ON":"Enable notifications"))}
+function nbL(){const ph=S.vl=="phone";$("vb").textContent="🎙 "+(lang=="hi"?"आवाज़ भाषा: "+(ph?"फ़ोन":"ऐप"):"Voice language: "+(ph?"Phone":"App"));$("cb2").textContent="🧹 "+(lang=="hi"?"आज के टिक हटाएँ":"Clear today's ticks");const g="Notification"in window&&Notification.permission=="granted";$("nb").textContent=(g?"✅ ":"🔔 ")+(lang=="hi"?(g?"नोटिफिकेशन चालू":"नोटिफिकेशन चालू करें"):(g?"Notifications ON":"Enable notifications"))}
 function clrToday(){if(!confirm(lang=="hi"?"आज के सभी ✔/✖ हटा दें?":"Clear all of today's ✔/✖ marks?"))return;const d=dk(new Date());Object.keys(S.marks).forEach(k=>{if(k.startsWith(d+"|"))delete S.marks[k]});sv();U();R();showUp();menu(0)}
 function askN(){if(LN())return nat();if(!("Notification"in window)){toast("Not supported");return}Notification.requestPermission().then(p=>{nbL();if(p=="granted")showUp();else toast(lang=="hi"?"नोटिफिकेशन ब्लॉक है: ब्राउज़र सेटिंग में अनुमति दें":"Blocked: allow notifications in browser settings")})}
 /* ---- Reports ---- */
@@ -282,8 +282,9 @@ function showRep(n){const a=perTask();$("rp").innerHTML=repTxt(n)+(a.length?"<br
 /* ---- Voice: tap = listen, tap again = stop listening / stop speaking ---- */
 const cl=s=>s.replace(/[^\p{L}\p{N}\s:.,]/gu," ");
 function vc(){const p=lang=="hi"?"hi":"en";return speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().replace("_","-").startsWith(p))}
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cl(t));u.lang=loc();const vo=vc();if(vo)u.voice=vo;u.onend=u.onerror=()=>$("mc2").classList.remove("on");$("mc2").classList.add("on");speechSynthesis.speak(u)}catch(e){}}
-function cmd(c){c=c.toLowerCase();const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n),A=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time));
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cl(t));u.lang=VC||loc();const vo=vc();if(vo)u.voice=vo;u.onend=u.onerror=()=>$("mc2").classList.remove("on");$("mc2").classList.add("on");speechSynthesis.speak(u)}catch(e){}}
+function cmd(c){const old=lang;lang=(VC||loc()).toLowerCase().startsWith("hi")?"hi":"en";try{cmd2(c)}finally{lang=old}}
+function cmd2(c){c=c.toLowerCase();const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n),A=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time));
 if(/कम.{0,3}ोर|weak/.test(c)){const a=perTask()[0];say(a?tr("vw",{n:a.t.name,p:a.p}):tr("none"))}
 else if(/मज.{0,2}बूत|strong|string|best/.test(c)){const a=perTask().pop();say(a?tr("vs",{n:a.t.name,p:a.p}):tr("none"))}
 else if(/रिपोर्ट|report|weekly|monthly|daily|हफ्त|हफ़्त|सप्ताह|महीन/.test(c))say(repTxt(/महीन|month/.test(c)?0:/हफ्त|हफ़्त|सप्ताह|week/.test(c)?7:1));
@@ -292,12 +293,17 @@ else if(/अगला|आने|next|upcoming/.test(c)){const o=nextT().l[0];say
 else if(/आज|today|routine|रूटीन|task|काम/.test(c)){const l=A.filter(x=>S.marks[d+"|"+x.id]!="done");say(l.length?tr("vt")+l.map(t=>fm(t.time)+" "+t.name).join(". "):tr("none"))}
 else if(/progress|प्रोग्रेस|कितना|पूरा/.test(c)){const r=rate(1);say(tr("vr",{l:tr("today").replace("📅 ",""),d:r.d,t:r.t,p:r.p}))}
 else say(tr("vu"))}
-let sr=null;
+let sr=null,VC=null;
+function vLang(){return S.vl=="phone"?(navigator.language||"en-US"):loc()}
 function mic(){try{if(speechSynthesis.speaking){speechSynthesis.cancel();$("mc2").classList.remove("on");return}}catch(e){}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(tr("vno"));return}
 if(sr){sr.stop();return}
-sr=new SR();sr.lang=loc();sr.onresult=e=>cmd(e.results[0][0].transcript);sr.onerror=()=>toast(tr("verr"));
-sr.onend=()=>{sr=null;if(!speechSynthesis.speaking)$("mc2").classList.remove("on")};$("mc2").classList.add("on");try{sr.start()}catch(e){sr=null;$("mc2").classList.remove("on")}}
+const go=c=>{VC=c;const r=sr=new SR();r.lang=c;r.onresult=e=>cmd(e.results[0][0].transcript);
+r.onerror=e=>{const k=e.error;if(k=="aborted")return;if(k=="language-not-supported"&&c!="en-US"){sr=null;go("en-US");return}
+toast(tr(k=="not-allowed"||k=="service-not-allowed"?"ve_na":k=="network"?"ve_net":k=="no-speech"?"ve_ns":k=="audio-capture"?"ve_ac":"verr"),6000)};
+r.onend=()=>{if(sr===r){sr=null;if(!speechSynthesis.speaking)$("mc2").classList.remove("on")}};
+$("mc2").classList.add("on");try{r.start()}catch(e){sr=null;$("mc2").classList.remove("on")}};
+go(vLang())}
 /* ---- Calendar export ---- */
 function ics(){const ymd=dk(new Date()).replace(/-/g,""),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Life365//EN"];
 S.tasks.forEach(t=>{const nm=t.name.replace(/[,;]/g," ");L.push("BEGIN:VEVENT","UID:"+t.id+"@life365","DTSTAMP:"+ymd+"T000000","DTSTART:"+ymd+"T"+t.time.replace(":","")+"00","DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:"+nm,"BEGIN:VALARM","TRIGGER:-PT5M","ACTION:DISPLAY","DESCRIPTION:"+nm,"END:VALARM","END:VEVENT")});
