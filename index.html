@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Life365 Routine</title><meta name="theme-color" content="#06322f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Daily Rutine tracker &amp; Reminder</title><meta name="theme-color" content="#06322f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
 :root,body[data-table-theme=green]{--bg:#eafaf1;--card:#fff;--tx:#123b2a;--mu:#527565;--bd:#81c9a1;--ac:#16834b;--tod:#d1fae5;--hd:#bbf7d0}
@@ -77,23 +77,23 @@ input,select{width:100%;margin:4px 0 8px;padding:11px;border-radius:10px;border:
 <div class="card"><div class="n"><button class="b" id="pv">‹</button><span id="dt"></span><button class="b" id="nx">›</button></div><div class="lg" data-i="leg"></div><div class="wrap"><table id="tb"></table></div></div>
 <div class="card" id="gr"></div>
 </div>
-<button class="b" id="mc2" onclick="mic()">🎙</button><div id="vs" onclick="this.textContent=''"></div>
+<button class="b" id="mc2" onclick="mic()">🎙</button>
 
 <div class="sh" id="sh" hidden><div class="w">
 <div class="bar"><b style="flex:1;font-size:20px;align-self:center" data-i="menu"></b><button class="b" style="flex:0" onclick="menu(0)">✕</button></div>
 <div class="card"><b data-i="set"></b><div class="mu" data-i="theme"></div><div class="th" id="th"></div>
-<div class="bar"><button class="b" id="lb" onclick="setL()"></button><button class="b" id="fb" onclick="setF()"></button><button class="b" id="mu"></button></div>
+<div class="bar"><button class="b" id="lb" onclick="setL()"></button><button class="b" id="fb" onclick="setF()"></button><button class="b" id="mu"></button></div><div class="bar"><button class="b" id="nb" onclick="askN()"></button></div>
 <div class="mu" data-i="tone"></div><div class="bar"><select id="tn" onchange="S.tone=+this.value;sv();beep()" style="flex:3;margin:0"></select><button class="b" onclick="beep()">▶</button></div></div>
 <div class="card"><b data-i="acc"></b><div class="bar"><button class="b" id="gb"></button></div>
 <div class="mu" data-i="nf"></div><input id="shu" placeholder="Google Sheet webhook URL">
-<div class="bar"><button class="b p" onclick="svN()" data-i="save"></button><button class="b" onclick="notify('✅ Life365 test',1)">Test</button></div></div>
+<div class="bar"><button class="b p" onclick="svN()" data-i="save"></button><button class="b" onclick="notify('✅ Daily Rutine tracker & Reminder test',1)">Test</button></div></div>
 <div class="card"><b data-i="rep"></b><div class="bar"><button class="b" onclick="showRep(1)" data-i="rd"></button><button class="b" onclick="showRep(7)" data-i="rw"></button><button class="b" onclick="showRep(0)" data-i="rm"></button></div><div class="mu" id="rp" style="font-size:13px"></div></div>
 <div class="card"><button class="b" style="width:100%" onclick="ics()">📥 .ics</button></div>
 </div></div>
 
 <div class="md" id="cm" hidden onclick="if(event.target==this)this.hidden=true"><div class="bx"><div class="card cal" id="cal" style="border:0"></div></div></div>
 <div class="md" id="md" hidden><div class="bx"><h3 id="mh"></h3><input id="mn" data-p="pn"><input type="time" id="mtm"><div class="chips" id="chips"></div><select id="mc" style="display:none"><option value="Deen"></option><option value="Health"></option><option value="Personality"></option><option value="Money"></option></select><div class="row"><button class="b p" id="ms" data-i="save"></button><button class="b" id="mx" data-i="cancel"></button><button class="b rd" id="mdl" data-i="del"></button></div></div></div>
-<div class="md" id="wl" hidden><div class="bx" style="text-align:center"><h3>Life365</h3><p data-i="wl"></p><div class="row"><button class="b p" id="wy">☁ Google</button><button class="b" id="wn" data-i="skip"></button></div></div></div>
+<div class="md" id="wl" hidden><div class="bx" style="text-align:center"><h3>Daily Rutine tracker &amp; Reminder</h3><p data-i="wl"></p><div class="row"><button class="b p" id="wy">☁ Google</button><button class="b" id="wn" data-i="skip"></button></div></div></div>
 <script>
 const G="PASTE_CLIENT_ID_HERE";
 const T=`d0|🌅 Wake up, Miswak & Wudu · 10 min|05:00|Personality
@@ -144,6 +144,7 @@ const lg=()=>localStorage.getItem("l365g")=="1",mu=()=>localStorage.getItem("l36
 const fm=t=>{if(S.fmt!="12")return t;const h=+t.slice(0,2);return ((h+11)%12+1)+":"+t.slice(3)+(h<12?" AM":" PM")};
 let dirty=0;
 function sv(keep){if(!keep)S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+if(LN()){clearTimeout(sv.n);sv.n=setTimeout(nat,2500)}
 if(!keep&&lg()){if(tk&&Date.now()<tx){clearTimeout(sv.h);sv.h=setTimeout(()=>up().then(()=>st("☁ "+hm())).catch(()=>st("☁ Retry")),3000)}else dirty=1}}
 function toast(m,ms){const t=$("tt");t.textContent=m;t.classList.add("s");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("s"),ms||2500)}
 /* ---- Language: [English, Hindi] ---- */
@@ -166,7 +167,7 @@ $("tn").innerHTML=`<optgroup label="${tr("lt")}">${[0,1,2,3,4].map(o).join("")}<
 [...$("mc").options].forEach(x=>x.textContent=cn(x.value));
 $("chips").innerHTML=CO.map(k=>`<button type="button" class="chip" data-k="${k}" style="--c:${C[k]}" onclick="cp('${k}')">${CL[k][1]} ${cn(k)}</button>`).join("");cp($("mc").value);
 if(!/\d\d:\d\d/.test($("gb").textContent))st(lg()?tr("gt2"):tr("gl"));
-mb();R();U();tick()}
+mb();nbL();R();U();tick()}
 function setL(){lang=lang=="hi"?"en":"hi";S.lang=lang;sv();applyL()}
 function setF(){S.fmt=S.fmt=="12"?"24":"12";sv();applyL()}
 function menu(o){$("sh").hidden=!o;document.body.style.overflow=o?"hidden":"";if(o){const g=TG();$("shu").value=g.s||""}}
@@ -250,12 +251,27 @@ function mb(){$("mu").textContent=mu()?tr("snd0"):tr("snd1")}
 $("mu").onclick=()=>{localStorage.setItem("l365m",mu()?"0":"1");mb();if(!mu())beep()};
 function ring(t,df){const m=t.name+" · "+fm(t.time)+(df>0?" · "+tr("ring",{n:df}):tr("now")),s=mu();toast("⏰ "+m,9000);if(!s){beep();if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}
 notify("⏰ "+m);
-if("Notification"in window&&Notification.permission=="granted"&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification("Life365 · "+fm(t.time),{body:m,icon:"icon-192.png",badge:"icon-192.png",vibrate:s?[]:[300,150,300,150,300],silent:s,tag:t.id,renotify:true}))}
-function chk(){U();const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n);let f={};try{f=JSON.parse(localStorage.getItem("l365n"))||{}}catch(e){}
+if(!LN()&&"Notification"in window&&Notification.permission=="granted"&&navigator.serviceWorker){const nx=nextT().l.filter(x=>x.id!=t.id).slice(0,2).map(x=>fm(x.time)+" · "+x.name).join("\n");
+navigator.serviceWorker.ready.then(r=>r.showNotification("⏰ "+fm(t.time)+" · "+t.name,{body:m+(nx?"\n\n"+nx:""),icon:"icon-192.png",badge:"icon-192.png",vibrate:s?[]:[400,150,400,150,400],silent:s,tag:t.id,renotify:true,requireInteraction:true}))}}
+function chk(){U();showUp();const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n);let f={};try{f=JSON.parse(localStorage.getItem("l365n"))||{}}catch(e){}
 if(f.d!=d)f={d,i:[]};
-S.tasks.forEach(t=>{const df=mn(t.time)-nm;if(df<=5&&df>-1&&!f.i.includes(t.id)){f.i.push(t.id);if(S.marks[d+"|"+t.id]!="done")ring(t,df)}});
+S.tasks.forEach(t=>{const df=mn(t.time)-nm,k=df>0&&df<=5?t.id+"a":df<=0&&df>-2?t.id+"b":null;if(k&&!f.i.includes(k)){f.i.push(k);if(S.marks[d+"|"+t.id]!="done")ring(t,df)}});
 localStorage.setItem("l365n",JSON.stringify(f))}
 setInterval(chk,20000);document.addEventListener("visibilitychange",chk);
+/* ---- Notifications: persistent "upcoming" + native (Capacitor) scheduling ---- */
+function LN(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications}
+function showUp(){const o=nextT(),t=o.l[0];if(!t)return;const body=o.l.map(x=>fm(x.time)+" · "+x.name).join("\n"),key=body+o.tm,title=tr("up")+" · "+(o.tm?tr("tom"):"")+fm(t.time),P=LN();
+if(P){if(showUp.k==key)return;showUp.k=key;P.schedule({notifications:[{id:9999,title,body,largeBody:body,channelId:"up",ongoing:true,autoCancel:false,schedule:{at:new Date(Date.now()+1000)}}]}).catch(()=>{});return}
+if(!("Notification"in window)||Notification.permission!="granted"||!navigator.serviceWorker)return;
+navigator.serviceWorker.ready.then(async r=>{const ex=await r.getNotifications({tag:"upcoming"});if(ex.length&&showUp.k==key)return;showUp.k=key;r.showNotification(title,{body,icon:"icon-192.png",badge:"icon-192.png",tag:"upcoming",silent:true,requireInteraction:true})}).catch(()=>{})}
+async function nat(){const P=LN();if(!P)return;try{const pm=await P.requestPermissions();if(pm.display!="granted")return;
+await P.createChannel({id:"up",name:"Upcoming",importance:3,vibration:false});
+for(let i=0;i<10;i++)await P.createChannel({id:"tone"+i,name:TNM[i][0],importance:5,sound:"tone"+i+".wav",vibration:true,visibility:1});
+const pd=await P.getPending();if(pd.notifications.length)await P.cancel(pd);
+const A=[];let id=1;S.tasks.forEach(t=>{const m=mn(t.time);[m-5,m].forEach((x,j)=>{if(x<0)return;A.push({id:id++,title:"⏰ "+fm(t.time),body:t.name+(j?tr("now"):" · "+tr("ring",{n:5})),largeBody:t.name,channelId:"tone"+S.tone,schedule:{on:{hour:Math.floor(x/60),minute:x%60},repeats:true,allowWhileIdle:true}})})});
+await P.schedule({notifications:A});showUp.k=""}catch(e){}}
+function nbL(){const g="Notification"in window&&Notification.permission=="granted";$("nb").textContent=(g?"✅ ":"🔔 ")+(lang=="hi"?(g?"नोटिफिकेशन चालू":"नोटिफिकेशन चालू करें"):(g?"Notifications ON":"Enable notifications"))}
+function askN(){if(LN())return nat();if(!("Notification"in window)){toast("Not supported");return}Notification.requestPermission().then(p=>{nbL();if(p=="granted")showUp();else toast(lang=="hi"?"नोटिफिकेशन ब्लॉक है: ब्राउज़र सेटिंग में अनुमति दें":"Blocked: allow notifications in browser settings")})}
 /* ---- Reports ---- */
 function rng(n){const a=[];for(let i=0;i<n;i++){const d=new Date();d.setDate(d.getDate()-i);a.push(dk(d))}return a}
 function rate(n){const ds=rng(n||new Date().getDate());let d=0;ds.forEach(k=>S.tasks.forEach(t=>{if(S.marks[k+"|"+t.id]=="done")d++}));const t=ds.length*S.tasks.length;return{d,t,p:t?Math.round(d/t*100):0}}
@@ -264,7 +280,8 @@ function repTxt(n){const r=rate(n),l=n==1?tr("rd"):n==7?tr("rw"):tr("rm");return
 function showRep(n){const a=perTask();$("rp").innerHTML=repTxt(n)+(a.length?"<br>"+tr("vw",{n:esc(a[0].t.name),p:a[0].p})+"<br>"+tr("vs",{n:esc(a[a.length-1].t.name),p:a[a.length-1].p}):"")}
 /* ---- Voice: tap = listen, tap again = stop listening / stop speaking ---- */
 const cl=s=>s.replace(/[^\p{L}\p{N}\s:.,]/gu," ");
-function say(t){$("vs").textContent=t;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cl(t));u.lang=loc();u.onend=u.onerror=()=>$("mc2").classList.remove("on");$("mc2").classList.add("on");speechSynthesis.speak(u)}catch(e){}}
+function vc(){const p=lang=="hi"?"hi":"en";return speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().replace("_","-").startsWith(p))}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cl(t));u.lang=loc();const vo=vc();if(vo)u.voice=vo;u.onend=u.onerror=()=>$("mc2").classList.remove("on");$("mc2").classList.add("on");speechSynthesis.speak(u)}catch(e){}}
 function cmd(c){c=c.toLowerCase();const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n),A=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time));
 if(/कम.{0,3}ोर|weak/.test(c)){const a=perTask()[0];say(a?tr("vw",{n:a.t.name,p:a.p}):tr("none"))}
 else if(/मज.{0,2}बूत|strong|string|best/.test(c)){const a=perTask().pop();say(a?tr("vs",{n:a.t.name,p:a.p}):tr("none"))}
@@ -278,7 +295,7 @@ let sr=null;
 function mic(){try{if(speechSynthesis.speaking){speechSynthesis.cancel();$("mc2").classList.remove("on");return}}catch(e){}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(tr("vno"));return}
 if(sr){sr.stop();return}
-sr=new SR();sr.lang=loc();sr.onresult=e=>{const t=e.results[0][0].transcript;$("vs").textContent="🎙 "+t;cmd(t)};sr.onerror=()=>toast(tr("verr"));
+sr=new SR();sr.lang=loc();sr.onresult=e=>cmd(e.results[0][0].transcript);sr.onerror=()=>toast(tr("verr"));
 sr.onend=()=>{sr=null;if(!speechSynthesis.speaking)$("mc2").classList.remove("on")};$("mc2").classList.add("on");try{sr.start()}catch(e){sr=null;$("mc2").classList.remove("on")}}
 /* ---- Calendar export ---- */
 function ics(){const ymd=dk(new Date()).replace(/-/g,""),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Life365//EN"];
@@ -314,6 +331,6 @@ addEventListener("pointerdown",()=>{
 if(first){first=0;if("Notification"in window&&Notification.permission=="default")Notification.requestPermission();try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
 if(lg()&&gid()&&Date.now()>tx&&!bz){bz=1;setTimeout(()=>{bz=0},15000);auth(sync)}});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-applyT();applyL();chk();
+applyT();applyL();chk();if(LN())nat();
 try{if(window.caches&&navigator.onLine&&localStorage.getItem("l365v")!="5"){localStorage.setItem("l365v","5");caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>location.reload())}}catch(e){}
 </script></body></html>
