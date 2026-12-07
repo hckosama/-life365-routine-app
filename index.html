@@ -40,7 +40,7 @@ td.cnt{min-width:52px;font-size:11px;color:var(--mu)}
 .gb{height:80px;display:flex;align-items:flex-end;background:var(--tod);border-radius:4px;overflow:hidden}.gb div{width:100%}
 .gn{margin-top:3px;color:var(--mu)}.gn.s{color:var(--ac);font-weight:900}
 .nb{width:100%;padding:15px;font-size:17px;margin-bottom:10px}
-.pr{display:grid;grid-template-columns:1fr 1.5fr;gap:5px;margin-bottom:10px}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;align-items:start}.pl{display:flex;flex-direction:column;gap:5px}.cal{padding:6px;margin:0}.ch{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px;margin-bottom:4px}.ch button{border:0;background:none;color:var(--ac);font-size:18px;padding:0 6px;cursor:pointer}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.cg i{font-style:normal;font-size:8px;color:var(--mu)}.cg b{font-size:10px;font-weight:600;padding:5px 0;border-radius:5px;cursor:pointer;border:1px solid transparent}.cg b.tod{border-color:var(--ac);font-weight:900}.cg b.sel{background:var(--ac)!important;color:#fff}
 .pr .h{margin:0;padding:8px;display:flex;flex-direction:column;justify-content:center}.pr .h b{font-size:20px}
 .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
 .cat{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:9px;padding:4px 2px;text-align:center}
@@ -60,12 +60,21 @@ input,select{width:100%;margin:4px 0 8px;padding:11px;border-radius:10px;border:
 .th .b{margin:3px 3px 0 0}
 #mc2{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;font-size:24px;background:var(--ac);color:#fff;border-color:var(--ac);z-index:10;padding:0}
 #vs{position:fixed;left:10px;right:86px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);border:1.5px solid var(--ac);border-radius:12px;padding:10px;z-index:10;max-height:35vh;overflow:auto;font-size:13px}#vs:empty{display:none}
+.pr{display:block}.pr .h{margin:0 0 6px;padding:8px;display:flex;flex-direction:row;gap:10px;align-items:stretch}
+.hp{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.hc{flex:0 0 36%;background:var(--tod);border:1.5px solid var(--ac);border-radius:10px;text-align:center;cursor:pointer;padding:4px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.hc small{font-size:11px;font-weight:700;color:var(--mu)}.pr .hc b{font-size:30px;color:var(--ac)}
+.pr .cats{grid-template-columns:repeat(4,1fr)}
+.bx .cal .cg b{font-size:15px;padding:10px 0}.bx .cal .ch{font-size:15px}.bx .cal .cg i{font-size:11px}
+.pr .h{flex-wrap:wrap}.hr{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--bd);padding-top:6px;margin-top:2px}
+.hr div{text-align:center}.hr small{font-size:10px;color:var(--mu);display:block}.pr .hr b{font-size:17px;color:var(--ac)}.hr .pb{margin:3px 6px 0}
 </style></head>
 <body><div id="tt"></div><div class="w">
 <div class="ck"><div><b id="cb"></b><span id="cd" style="display:block"></span></div><button class="b" onclick="menu(1)" aria-label="Menu">☰</button></div>
 <div class="up" id="up"></div>
-<div class="pr"><div class="card h"><span class="mu" id="pl"></span><b id="p">0%</b><span id="s" class="mu"></span><div class="pb"><div id="pg"></div></div></div><div class="cats" id="ct"></div></div>
+<div class="pr"><div class="card h"><div class="hp"><span class="mu" id="pl"></span><b id="p">0%</b><span id="s" class="mu"></span><div class="pb"><div id="pg"></div></div></div><div class="hc" id="dtile" onclick="$('cm').hidden=false"></div><div class="hr" id="hr"></div></div><div class="cats" id="ct"></div></div>
 <button class="b p nb" id="nt" data-i="nt"></button>
+<div class="card"><div class="n"><button class="b" id="pv">‹</button><span id="dt"></span><button class="b" id="nx">›</button></div><div class="lg" data-i="leg"></div><div class="wrap"><table id="tb"></table></div></div>
 <div class="card" id="gr"></div>
 </div>
 <button class="b" id="mc2" onclick="mic()">🎙</button><div id="vs" onclick="this.textContent=''"></div>
@@ -76,13 +85,13 @@ input,select{width:100%;margin:4px 0 8px;padding:11px;border-radius:10px;border:
 <div class="bar"><button class="b" id="lb" onclick="setL()"></button><button class="b" id="fb" onclick="setF()"></button><button class="b" id="mu"></button></div>
 <div class="mu" data-i="tone"></div><div class="bar"><select id="tn" onchange="S.tone=+this.value;sv();beep()" style="flex:3;margin:0"></select><button class="b" onclick="beep()">▶</button></div></div>
 <div class="card"><b data-i="acc"></b><div class="bar"><button class="b" id="gb"></button></div>
-<div class="mu" data-i="nf"></div><input id="tgt" placeholder="Telegram bot token"><input id="tgc" placeholder="Telegram chat ID"><input id="shu" placeholder="Google Sheet webhook URL">
+<div class="mu" data-i="nf"></div><input id="shu" placeholder="Google Sheet webhook URL">
 <div class="bar"><button class="b p" onclick="svN()" data-i="save"></button><button class="b" onclick="notify('✅ Life365 test',1)">Test</button></div></div>
 <div class="card"><b data-i="rep"></b><div class="bar"><button class="b" onclick="showRep(1)" data-i="rd"></button><button class="b" onclick="showRep(7)" data-i="rw"></button><button class="b" onclick="showRep(0)" data-i="rm"></button></div><div class="mu" id="rp" style="font-size:13px"></div></div>
 <div class="card"><button class="b" style="width:100%" onclick="ics()">📥 .ics</button></div>
-<div class="card"><b data-i="tbl"></b><div class="n"><button class="b" id="pv">‹</button><span id="dt"></span><button class="b" id="nx">›</button></div><div class="lg" data-i="leg"></div><div class="wrap"><table id="tb"></table></div></div>
 </div></div>
 
+<div class="md" id="cm" hidden onclick="if(event.target==this)this.hidden=true"><div class="bx"><div class="card cal" id="cal" style="border:0"></div></div></div>
 <div class="md" id="md" hidden><div class="bx"><h3 id="mh"></h3><input id="mn" data-p="pn"><input type="time" id="mtm"><div class="chips" id="chips"></div><select id="mc" style="display:none"><option value="Deen"></option><option value="Health"></option><option value="Personality"></option><option value="Money"></option></select><div class="row"><button class="b p" id="ms" data-i="save"></button><button class="b" id="mx" data-i="cancel"></button><button class="b rd" id="mdl" data-i="del"></button></div></div></div>
 <div class="md" id="wl" hidden><div class="bx" style="text-align:center"><h3>Life365</h3><p data-i="wl"></p><div class="row"><button class="b p" id="wy">☁ Google</button><button class="b" id="wn" data-i="skip"></button></div></div></div>
 <script>
@@ -139,7 +148,7 @@ if(!keep&&lg()){if(tk&&Date.now()<tx){clearTimeout(sv.h);sv.h=setTimeout(()=>up(
 function toast(m,ms){const t=$("tt");t.textContent=m;t.classList.add("s");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("s"),ms||2500)}
 /* ---- Language: [English, Hindi] ---- */
 let lang=S.lang||"hi";
-const D={menu:["Menu","मेनू"],set:["⚙️ Settings","⚙️ सेटिंग"],theme:["Theme","थीम"],tone:["Alarm tone (5 light · 5 loud) — tap ▶ to preview","अलार्म टोन (5 हल्की · 5 तेज़) — ▶ दबाकर सुनें"],lt:["Light","हल्की"],ld:["Loud","तेज़"],acc:["👤 Account & notifications","👤 अकाउंट और नोटिफिकेशन"],nf:["After Google login, alarms are sent to Telegram / Google Sheet","गूगल लॉगिन के बाद अलार्म Telegram / Google Sheet पर जाएगा"],rep:["📊 Reports","📊 रिपोर्ट"],rd:["Daily","रोज़"],rw:["Weekly","हफ़्ता"],rm:["Monthly","महीना"],tbl:["🗓 Tracker table","🗓 ट्रैकर टेबल"],leg:["✔ Done · ✖ Missed · yellow = pending · tap a box: ✔ → ✖ → empty","✔ पूरा · ✖ छूटा · पीला = बाकी · खाने पर टैप: ✔ → ✖ → खाली"],nt:["＋ New task","＋ नया काम"],pn:["Task name","काम का नाम"],save:["Save","सेव"],cancel:["Cancel","रद्द करें"],del:["Delete","हटाएँ"],tnew:["New task","नया काम"],tedit:["Edit task","काम बदलें"],need:["Enter both name and time","नाम और समय दोनों डालें"],delq:["Remove this task?","यह काम हटा दें?"],today:["📅 Today","📅 आज"],done:["done","पूरे"],missed:["missed","छूटे"],th:["Task / Habit","काम / आदत"],dn:["Done","पूरा"],empty:["Add your first task","पहला काम जोड़ें"],gt:["Monthly progress","महीने का प्रोग्रेस"],gs:["tasks done (till today)","काम पूरे (आज तक)"],of:["of","में से"],up:["⏰ Upcoming task","⏰ आने वाला काम"],tom:["Tomorrow ","कल "],now:[" · now"," · अभी"],inm:[" · in {n} min"," · {n} मिनट बाद"],none:["No tasks","कोई काम नहीं"],skip:["Later","बाद में"],wl:["Log in with Google to back up your routine and get notifications.","गूगल से लॉगिन करें: रूटीन का बैकअप और नोटिफिकेशन मिलेंगे।"],gl:["☁ Google login","☁ गूगल लॉगिन"],gt2:["☁ Tap = sync","☁ टैप = सिंक"],snd1:["🔔 Sound ON","🔔 आवाज़ चालू"],snd0:["🔕 Silent","🔕 शांत"],ring:["{n} min left","{n} मिनट बाकी"],
+const D={menu:["Menu","मेनू"],set:["⚙️ Settings","⚙️ सेटिंग"],theme:["Theme","थीम"],tone:["Alarm tone (5 light · 5 loud) — tap ▶ to preview","अलार्म टोन (5 हल्की · 5 तेज़) — ▶ दबाकर सुनें"],lt:["Light","हल्की"],ld:["Loud","तेज़"],acc:["👤 Account & notifications","👤 अकाउंट और नोटिफिकेशन"],nf:["After Google login, alarms are sent to your Google Sheet","गूगल लॉगिन के बाद अलार्म आपकी Google Sheet में जाएगा"],rep:["📊 Reports","📊 रिपोर्ट"],rd:["Daily","रोज़"],rw:["Weekly","हफ़्ता"],rm:["Monthly","महीना"],tbl:["🗓 Tracker table","🗓 ट्रैकर टेबल"],leg:["✔ Done · ✖ Missed · yellow = pending · tap a box: ✔ → ✖ → empty","✔ पूरा · ✖ छूटा · पीला = बाकी · खाने पर टैप: ✔ → ✖ → खाली"],nt:["＋ New task","＋ नया काम"],pn:["Task name","काम का नाम"],save:["Save","सेव"],cancel:["Cancel","रद्द करें"],del:["Delete","हटाएँ"],tnew:["New task","नया काम"],tedit:["Edit task","काम बदलें"],need:["Enter both name and time","नाम और समय दोनों डालें"],delq:["Remove this task?","यह काम हटा दें?"],today:["📅 Today","📅 आज"],done:["done","पूरे"],missed:["missed","छूटे"],th:["Task / Habit","काम / आदत"],dn:["Done","पूरा"],empty:["Add your first task","पहला काम जोड़ें"],ry:["Day","दिन"],rmn:["Month","महीना"],ryr:["Year","साल"],gt:["Monthly progress","महीने का प्रोग्रेस"],gs:["tasks done (till today)","काम पूरे (आज तक)"],of:["of","में से"],up:["⏰ Upcoming task","⏰ आने वाला काम"],tom:["Tomorrow ","कल "],now:[" · now"," · अभी"],inm:[" · in {n} min"," · {n} मिनट बाद"],none:["No tasks","कोई काम नहीं"],skip:["Later","बाद में"],wl:["Log in with Google to back up your routine and get notifications.","गूगल से लॉगिन करें: रूटीन का बैकअप और नोटिफिकेशन मिलेंगे।"],gl:["☁ Google login","☁ गूगल लॉगिन"],gt2:["☁ Tap = sync","☁ टैप = सिंक"],snd1:["🔔 Sound ON","🔔 आवाज़ चालू"],snd0:["🔕 Silent","🔕 शांत"],ring:["{n} min left","{n} मिनट बाकी"],
 vt:["Today's tasks: ","आज के काम: "],vn:["Next task {n} at {t}","अगला काम {n}, समय {t}"],vp:["Previous task {n} at {t}: {s}","पिछला काम {n}, समय {t}: {s}"],sd:["done","पूरा"],sm:["not done","पूरा नहीं"],vw:["Weakest: {n}, {p}%","सबसे कमज़ोर: {n}, {p}%"],vs:["Strongest: {n}, {p}%","सबसे मज़बूत: {n}, {p}%"],vr:["{l}: {d} of {t} done, {p}%","{l}: {t} में से {d} पूरे, {p}%"],vu:["Say: today's task, next, previous, weakest, strongest, daily / weekly / monthly report","बोलिए: आज का काम, अगला, पिछला, कमज़ोर, मज़बूत, रोज़ / हफ़्ते / महीने की रिपोर्ट"],vno:["Voice not supported on this device","इस डिवाइस में आवाज़ नहीं है"],verr:["Mic error: check permission and internet","माइक एरर: परमिशन और इंटरनेट जाँचें"],net:["Internet needed","इंटरनेट चाहिए"],gf:["Google login failed","गूगल लॉगिन नहीं हुआ"],gback:["Data restored from Google ✓","गूगल से डेटा वापस आया ✓"],gerr:["Sync failed, tap again","सिंक नहीं हुआ, दोबारा टैप करें"],gcid:["Paste Google Client ID","Google Client ID पेस्ट करें"],saved:["Saved ✓","सेव हुआ ✓"],nolog:["Login with Google first","पहले गूगल लॉगिन करें"],
 n:{blue:["Blue","नीला"],green:["Green","हरा"],red:["Red","लाल"],pink:["Pink","गुलाबी"],dark:["Dark","गहरा"],light:["Light","हल्का"]}};
 const L=()=>lang=="hi"?1:0;
@@ -160,11 +169,10 @@ if(!/\d\d:\d\d/.test($("gb").textContent))st(lg()?tr("gt2"):tr("gl"));
 mb();R();U();tick()}
 function setL(){lang=lang=="hi"?"en":"hi";S.lang=lang;sv();applyL()}
 function setF(){S.fmt=S.fmt=="12"?"24":"12";sv();applyL()}
-function menu(o){$("sh").hidden=!o;document.body.style.overflow=o?"hidden":"";if(o){const g=TG();$("tgt").value=g.t||"";$("tgc").value=g.c||"";$("shu").value=g.s||""}}
+function menu(o){$("sh").hidden=!o;document.body.style.overflow=o?"hidden":"";if(o){const g=TG();$("shu").value=g.s||""}}
 const TG=()=>{try{return JSON.parse(localStorage.getItem("l365tg"))||{}}catch(e){return{}}};
-function svN(){localStorage.setItem("l365tg",JSON.stringify({t:$("tgt").value.trim(),c:$("tgc").value.trim(),s:$("shu").value.trim()}));toast(tr("saved"))}
+function svN(){localStorage.setItem("l365tg",JSON.stringify({s:$("shu").value.trim()}));toast(tr("saved"))}
 function notify(m,force){if(!lg()&&!force){return}if(force&&!lg()){toast(tr("nolog"));return}const g=TG();
-if(g.t&&g.c)fetch("https://api.telegram.org/bot"+g.t+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:g.c,text:m})}).catch(()=>{});
 if(g.s)fetch(g.s,{method:"POST",mode:"no-cors",body:JSON.stringify({time:new Date().toLocaleString(),msg:m})}).catch(()=>{})}
 /* ---- Theme ---- */
 function applyT(){document.body.setAttribute("data-table-theme",S.tableTheme||"green")}
@@ -185,6 +193,20 @@ let dn=0,ms=0;S.tasks.forEach(t=>{const m=S.marks[sel+"|"+t.id];if(m=="done")dn+
 const p=n?Math.round(dn/n*100):0;$("p").textContent=p+"%";$("pg").style.width=p+"%";$("s").textContent=" "+dn+"/"+n+" "+tr("done")+" · "+ms+" "+tr("missed");$("pl").textContent=sel==td?tr("today"):"📅 "+sel;
 $("ct").innerHTML=CO.map(k=>{const a=S.tasks.filter(t=>t.cat==k),d=a.filter(t=>S.marks[sel+"|"+t.id]=="done").length,q=a.length?Math.round(d/a.length*100):0;return `<div class="cat" style="--c:${C[k]}"><span>${CL[k][1]} ${cn(k)}</span><b>${a.length?q+"%":"–"}</b><small>${d}/${a.length}</small><div class="pb"><div style="width:${q}%"></div></div></div>`}).join("");
 $("dt").textContent=mname;
+{const sd=new Date(sel+"T12:00:00"),sy=sd.getFullYear(),sm=sd.getMonth(),now=new Date();now.setHours(12,0,0,0);
+const ds=(a,b)=>a>b?0:Math.round((b-a)/864e5)+1,
+mEnd=new Date(sy,sm+1,0,12),yEnd=new Date(sy,11,31,12),
+md=ds(new Date(sy,sm,1,12),now<mEnd?now:mEnd),yd=ds(new Date(sy,0,1,12),now<yEnd?now:yEnd);
+let dd=0,mdn=0,ydn=0;const ym=sel.slice(0,7),yy=sel.slice(0,4);
+for(const k in S.marks){if(S.marks[k]!="done")continue;const d=k.slice(0,10);if(d>td)continue;if(d.startsWith(yy))ydn++;if(d.startsWith(ym))mdn++;if(d==sel)dd++}
+const pc=(a,b)=>b&&n?Math.round(a/(b*n)*100):0,c=(l,a,b)=>{const q=pc(a,b);return `<div><small>${l}</small><b>${q}%</b><small>${a}/${b*n}</small><div class="pb"><div style="width:${q}%"></div></div></div>`};
+$("hr").innerHTML=c(tr("ry"),dd,1)+c(tr("rmn"),mdn,md)+c(tr("ryr"),ydn,yd)}
+let cal=`<div class="ch"><button onclick="$('pv').click()">‹</button><span onclick="$('dt').click()">${new Date(y,mo,1).toLocaleDateString(loc(),{month:"short",year:"2-digit"})}</span><button onclick="$('nx').click()">›</button></div><div class="cg">`+WD().map(w=>`<i>${w}</i>`).join("");
+for(let i=0;i<new Date(y,mo,1).getDay();i++)cal+="<u></u>";
+for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i);let c=0;S.tasks.forEach(t=>{if(S.marks[k+"|"+t.id]=="done")c++});const pc=n?c/n*100:0;
+cal+=`<b class="${k==td?"tod ":""}${k==sel?"sel":""}" style="background:color-mix(in srgb,var(--ac) ${Math.round(pc*.6)}%,var(--card))" onclick="sel='${k}';R();$('cm').hidden=true">${i}</b>`}
+$("cal").innerHTML=cal+"</div>";
+{const t=new Date();$("dtile").innerHTML=`<small>${t.toLocaleDateString(loc(),{month:"long"})}</small><b>${t.getDate()}</b><small>${t.toLocaleDateString(loc(),{weekday:"long"})}</small><small>📅</small>`}
 let bars="",tot=0,den=0;
 for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i);let c=0;S.tasks.forEach(t=>{if(S.marks[k+"|"+t.id]=="done")c++});
 const pc=n?Math.round(c/n*100):0,past=k<=td;if(past){tot+=c;den+=n}
@@ -216,7 +238,7 @@ function nextT(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n),A=
 let l=A.filter(x=>mn(x.time)>=nm&&S.marks[d+"|"+x.id]!="done"),tm=false;if(!l.length){l=A;tm=true}return{l:l.slice(0,3),tm,nm}}
 function U(){const o=nextT(),t=o.l[0];if(!t){$("up").innerHTML=tr("none");return}
 const df=mn(t.time)-o.nm;
-$("up").innerHTML=`<small>${tr("up")}</small><span class="big">${o.tm?tr("tom"):""}${fm(t.time)}</span><div>${esc(t.name)}${o.tm?"":df<=0?tr("now"):tr("inm",{n:df})}</div>${o.l.length>1?`<div class="mu">${o.l.slice(1).map(x=>fm(x.time)+" · "+esc(x.name)).join("<br>")}</div>`:""}${o.tm?"":`<button class="b p" style="margin-top:8px" onclick="tp(dk(new Date()),'${t.id}')">✔ ${tr("dn")}</button>`}`}
+$("up").innerHTML=`<small>${tr("up")}</small><span class="big">${o.tm?tr("tom"):""}${fm(t.time)}</span><div>${esc(t.name)}${o.tm?"":df<=0?tr("now"):tr("inm",{n:df})}</div>${o.l.length>1?`<div class="mu" style="margin-top:6px">${o.l.slice(1).map(x=>fm(x.time)+" · "+esc(x.name)).join("<br>")}</div>`:""}`}
 /* ---- Alarm tones: 5 light + 5 loud ---- */
 let ac;
 const TN=[["sine",.3,[[440,0,.5],[523,.4,.5],[659,.8,.7]]],["sine",.3,[[1047,0,.5],[1319,.3,.7]]],["triangle",.35,[[523,0,.3],[659,.3,.3],[784,.6,.6]]],["sine",.25,[[1568,0,.1],[1976,.15,.1],[1568,.3,.1],[2093,.5,.25]]],["sine",.3,[[880,0,1],[1320,0,1]]],
