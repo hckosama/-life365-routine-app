@@ -82,7 +82,7 @@ input,select{width:100%;margin:4px 0 8px;padding:11px;border-radius:10px;border:
 <div class="sh" id="sh" hidden><div class="w">
 <div class="bar"><b style="flex:1;font-size:20px;align-self:center" data-i="menu"></b><button class="b" style="flex:0" onclick="menu(0)">✕</button></div>
 <div class="card"><b data-i="set"></b><div class="mu" data-i="theme"></div><div class="th" id="th"></div>
-<div class="bar"><button class="b" id="lb" onclick="setL()"></button><button class="b" id="fb" onclick="setF()"></button><button class="b" id="mu"></button></div><div class="bar"><button class="b" id="nb" onclick="askN()"></button></div>
+<div class="bar"><button class="b" id="lb" onclick="setL()"></button><button class="b" id="fb" onclick="setF()"></button><button class="b" id="mu"></button></div><div class="bar"><button class="b" id="nb" onclick="askN()"></button><button class="b" id="cb2" onclick="clrToday()"></button></div>
 <div class="mu" data-i="tone"></div><div class="bar"><select id="tn" onchange="S.tone=+this.value;sv();beep()" style="flex:3;margin:0"></select><button class="b" onclick="beep()">▶</button></div></div>
 <div class="card"><b data-i="acc"></b><div class="bar"><button class="b" id="gb"></button></div>
 <div class="mu" data-i="nf"></div><input id="shu" placeholder="Google Sheet webhook URL">
@@ -135,10 +135,10 @@ let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.tasks)S={tasks:T,marks:{},types:{},reasons:{},lead:"5",version:2,ts:0};
 S.fmt=S.fmt||"24";S.tone=S.tone||0;
 S.tasks.forEach(t=>{t.time=fix(t.time);if(!CL[t.cat])t.cat="Personality"});
-function fix(t){const p=String(t).split(":");return p2(+p[0]||0)+":"+p2(+p[1]||0)}
+function fix(t){t=String(t).replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c));const m=t.match(/(\d{1,2})\D+(\d{1,2})/)||t.match(/(\d{1,2})()/);let h=m?+m[1]:0,mi=m&&m[2]?+m[2]:0;if(/pm/i.test(t)&&h<12)h+=12;if(/am/i.test(t)&&h==12)h=0;return p2(Math.min(h,23))+":"+p2(Math.min(mi,59))}
 let vy=new Date().getFullYear(),vm=new Date().getMonth();
 function p2(n){return String(n).padStart(2,"0")}
-const dk=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),mn=s=>{const p=s.split(":");return +p[0]*60+ +p[1]},hm=()=>{const n=new Date();return p2(n.getHours())+":"+p2(n.getMinutes())};
+const dk=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),mn=s=>{const p=fix(s).split(":");return +p[0]*60+ +p[1]},hm=()=>{const n=new Date();return p2(n.getHours())+":"+p2(n.getMinutes())};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const lg=()=>localStorage.getItem("l365g")=="1",mu=()=>localStorage.getItem("l365m")=="1";
 const fm=t=>{if(S.fmt!="12")return t;const h=+t.slice(0,2);return ((h+11)%12+1)+":"+t.slice(3)+(h<12?" AM":" PM")};
@@ -179,7 +179,7 @@ if(g.s)fetch(g.s,{method:"POST",mode:"no-cors",body:JSON.stringify({time:new Dat
 function applyT(){document.body.setAttribute("data-table-theme",S.tableTheme||"green")}
 function setTT(t){S.tableTheme=t;applyT();sv()}
 /* ---- Table ---- */
-function tp(k,id){sel=k;const key=k+"|"+id,v=S.marks[key];if(!v)S.marks[key]="done";else if(v=="done")S.marks[key]="missed";else delete S.marks[key];sv();R();U()}
+function tp(k,id){sel=k;const key=k+"|"+id,v=S.marks[key];if(!v)S.marks[key]="done";else if(v=="done")S.marks[key]="missed";else delete S.marks[key];sv();U();R();showUp()}
 function R(){const y=vy,mo=vm,nd=new Date(y,mo+1,0).getDate(),td=dk(new Date()),n=S.tasks.length,mname=new Date(y,mo,1).toLocaleDateString(loc(),{month:"long",year:"numeric"});
 const L=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time)||a.order-b.order);
 let h="<tr><th class='nm'>"+tr("th")+"</th>";
@@ -200,7 +200,7 @@ mEnd=new Date(sy,sm+1,0,12),yEnd=new Date(sy,11,31,12),
 md=ds(new Date(sy,sm,1,12),now<mEnd?now:mEnd),yd=ds(new Date(sy,0,1,12),now<yEnd?now:yEnd);
 let dd=0,mdn=0,ydn=0;const ym=sel.slice(0,7),yy=sel.slice(0,4);
 for(const k in S.marks){if(S.marks[k]!="done")continue;const d=k.slice(0,10);if(d>td)continue;if(d.startsWith(yy))ydn++;if(d.startsWith(ym))mdn++;if(d==sel)dd++}
-const pc=(a,b)=>b&&n?Math.round(a/(b*n)*100):0,c=(l,a,b)=>{const q=pc(a,b);return `<div><small>${l}</small><b>${q}%</b><small>${a}/${b*n}</small><div class="pb"><div style="width:${q}%"></div></div></div>`};
+const pc=(a,b)=>b&&n?Math.round(a/(b*n)*1000)/10:0,c=(l,a,b)=>{const q=pc(a,b);return `<div><small>${l}</small><b>${q}%</b><small>${a}/${b*n}</small><div class="pb"><div style="width:${q}%"></div></div></div>`};
 $("hr").innerHTML=c(tr("ry"),dd,1)+c(tr("rmn"),mdn,md)+c(tr("ryr"),ydn,yd)}
 let cal=`<div class="ch"><button onclick="$('pv').click()">‹</button><span onclick="$('dt').click()">${new Date(y,mo,1).toLocaleDateString(loc(),{month:"short",year:"2-digit"})}</span><button onclick="$('nx').click()">›</button></div><div class="cg">`+WD().map(w=>`<i>${w}</i>`).join("");
 for(let i=0;i<new Date(y,mo,1).getDay();i++)cal+="<u></u>";
@@ -236,10 +236,10 @@ if(dk(n)!=lr){lr=dk(n);sel=lr;vy=n.getFullYear();vm=n.getMonth();R();U()}}
 setInterval(tick,1000);
 /* ---- Upcoming: numeric sort by minutes, skips done tasks ---- */
 function nextT(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),d=dk(n),A=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time));
-let l=A.filter(x=>mn(x.time)>=nm&&S.marks[d+"|"+x.id]!="done"),tm=false;if(!l.length){l=A;tm=true}return{l:l.slice(0,3),tm,nm}}
-function U(){const o=nextT(),t=o.l[0];if(!t){$("up").innerHTML=tr("none");return}
+let l=A.filter(x=>mn(x.time)>=nm),tm=false;if(!l.length){l=A;tm=true}return{l:l.slice(0,3),tm,nm}}
+function U(){const o=nextT(),t=o.l[0],dk2=x=>S.marks[dk(new Date())+"|"+x.id]=="done"?"✔ ":"";if(!t){$("up").innerHTML=tr("none");return}
 const df=mn(t.time)-o.nm;
-$("up").innerHTML=`<small>${tr("up")}</small><span class="big">${o.tm?tr("tom"):""}${fm(t.time)}</span><div>${esc(t.name)}${o.tm?"":df<=0?tr("now"):tr("inm",{n:df})}</div>${o.l.length>1?`<div class="mu" style="margin-top:6px">${o.l.slice(1).map(x=>fm(x.time)+" · "+esc(x.name)).join("<br>")}</div>`:""}`}
+$("up").innerHTML=`<small>${tr("up")}</small><span class="big">${o.tm?tr("tom"):""}${fm(t.time)}</span><div>${dk2(t)}${esc(t.name)}${o.tm?"":df<=0?tr("now"):tr("inm",{n:df})}</div>${o.l.length>1?`<div class="mu" style="margin-top:6px">${o.l.slice(1).map(x=>dk2(x)+fm(x.time)+" · "+esc(x.name)).join("<br>")}</div>`:""}`}
 /* ---- Alarm tones: 5 light + 5 loud ---- */
 let ac;
 const TN=[["sine",.3,[[440,0,.5],[523,.4,.5],[659,.8,.7]]],["sine",.3,[[1047,0,.5],[1319,.3,.7]]],["triangle",.35,[[523,0,.3],[659,.3,.3],[784,.6,.6]]],["sine",.25,[[1568,0,.1],[1976,.15,.1],[1568,.3,.1],[2093,.5,.25]]],["sine",.3,[[880,0,1],[1320,0,1]]],
@@ -270,7 +270,8 @@ for(let i=0;i<10;i++)await P.createChannel({id:"tone"+i,name:TNM[i][0],importanc
 const pd=await P.getPending();if(pd.notifications.length)await P.cancel(pd);
 const A=[];let id=1;S.tasks.forEach(t=>{const m=mn(t.time);[m-5,m].forEach((x,j)=>{if(x<0)return;A.push({id:id++,title:"⏰ "+fm(t.time),body:t.name+(j?tr("now"):" · "+tr("ring",{n:5})),largeBody:t.name,channelId:"tone"+S.tone,schedule:{on:{hour:Math.floor(x/60),minute:x%60},repeats:true,allowWhileIdle:true}})})});
 await P.schedule({notifications:A});showUp.k=""}catch(e){}}
-function nbL(){const g="Notification"in window&&Notification.permission=="granted";$("nb").textContent=(g?"✅ ":"🔔 ")+(lang=="hi"?(g?"नोटिफिकेशन चालू":"नोटिफिकेशन चालू करें"):(g?"Notifications ON":"Enable notifications"))}
+function nbL(){$("cb2").textContent="🧹 "+(lang=="hi"?"आज के टिक हटाएँ":"Clear today's ticks");const g="Notification"in window&&Notification.permission=="granted";$("nb").textContent=(g?"✅ ":"🔔 ")+(lang=="hi"?(g?"नोटिफिकेशन चालू":"नोटिफिकेशन चालू करें"):(g?"Notifications ON":"Enable notifications"))}
+function clrToday(){if(!confirm(lang=="hi"?"आज के सभी ✔/✖ हटा दें?":"Clear all of today's ✔/✖ marks?"))return;const d=dk(new Date());Object.keys(S.marks).forEach(k=>{if(k.startsWith(d+"|"))delete S.marks[k]});sv();U();R();showUp();menu(0)}
 function askN(){if(LN())return nat();if(!("Notification"in window)){toast("Not supported");return}Notification.requestPermission().then(p=>{nbL();if(p=="granted")showUp();else toast(lang=="hi"?"नोटिफिकेशन ब्लॉक है: ब्राउज़र सेटिंग में अनुमति दें":"Blocked: allow notifications in browser settings")})}
 /* ---- Reports ---- */
 function rng(n){const a=[];for(let i=0;i<n;i++){const d=new Date();d.setDate(d.getDate()-i);a.push(dk(d))}return a}
