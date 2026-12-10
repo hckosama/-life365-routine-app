@@ -69,18 +69,25 @@ input[type=range]{padding:0;accent-color:var(--ac)}
 .dock .b{width:54px;height:54px;border-radius:50%;font-size:23px;padding:0;display:grid;place-items:center}
 .pr{display:block}.pr .h{margin:0 0 6px;padding:8px;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:stretch}
 .hp{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}.pr .h b{font-size:20px}
-.hc{flex:0 0 36%;border:1.5px solid var(--ac);border-radius:12px;text-align:center;cursor:pointer;padding:4px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.hc{flex:0 0 27%;border:1.5px solid var(--ac);border-radius:12px;text-align:center;cursor:pointer;padding:4px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
 .hc small{font-size:11px;font-weight:700;color:var(--mu)}.pr .hc b{font-size:30px;color:var(--ac)}
 .bx .cal .cg b{font-size:15px;padding:10px 0}.bx .cal .ch{font-size:15px}.bx .cal .cg i{font-size:11px}
 .hr{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--gb);padding-top:6px;margin-top:2px}
 .hr div{text-align:center}.hr small{font-size:10px;color:var(--mu);display:block}.pr .hr b{font-size:17px;color:var(--ac)}.hr .pb{margin:3px 6px 0}
 .rs b:first-child{font-size:15px}
 .gridb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.gridb .b{white-space:nowrap}
+.yg{display:grid;grid-template-columns:repeat(19,1fr);gap:3px;margin:10px 0 8px}
+.yg i{aspect-ratio:1;border-radius:50%;background:#9ca3af;display:grid;place-items:center;font-style:normal;font-size:7px;font-weight:800;color:#fff;line-height:1}
+.yg i.p{background:#ef4444}.yg i.f{background:#facc15}
+.yg i.t{background:#16a34a;position:relative;z-index:1;transform:scale(1.4);box-shadow:0 0 0 2px #fff,0 0 6px #16a34a}
+.ylg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:11px;color:var(--mu)}
+.ylg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--d)}
+#ym .bx{max-width:min(380px,100%);max-height:calc(100vh - 40px)}
 </style></head>
 <body><div id="tt"></div><div class="w">
 <div class="ck"><div><b id="cb"></b><span id="cd" style="display:block"></span></div></div>
 <div class="up" id="up"></div>
-<div class="pr"><div class="card h"><div class="hp"><span class="mu" id="pl"></span><b id="p">0%</b><span id="s" class="mu"></span><div class="pb"><div id="pg"></div></div></div><div class="hc" id="dtile" onclick="$('cm').hidden=false"></div><div class="hr" id="hr"></div></div><div class="cats" id="ct"></div></div>
+<div class="pr"><div class="card h"><div class="hp"><span class="mu" id="pl"></span><b id="p">0%</b><span id="s" class="mu"></span><div class="pb"><div id="pg"></div></div></div><div class="hc" id="dtile" onclick="$('cm').hidden=false"></div><div class="hc" id="ytile" onclick="YR();$('ym').hidden=false"></div><div class="hr" id="hr"></div></div><div class="cats" id="ct"></div></div>
 <button class="b p nb" id="nt" data-i="nt"></button>
 <div class="card"><div class="n"><button class="b" id="pv">‹</button><span id="dt"></span><button class="b" id="nx">›</button></div><div class="lg" data-i="leg"></div><div class="wrap"><table id="tb"></table></div></div>
 <div class="card" id="gr"></div>
@@ -126,6 +133,9 @@ input[type=range]{padding:0;accent-color:var(--ac)}
 <div class="bar"><button class="b p" onclick="cpRep()" data-i="cpr"></button></div></div></div>
 
 <div class="md" id="cm" hidden onclick="if(event.target==this)this.hidden=true"><div class="bx"><div class="card cal" id="cal" style="border:0"></div></div></div>
+<div class="md" id="ym" hidden onclick="if(event.target==this)this.hidden=true"><div class="bx">
+<div class="bar"><b id="yh" style="flex:1;font-size:16px;align-self:center"></b><button class="b" style="flex:0" onclick="$('ym').hidden=true">✕</button></div>
+<div class="yg" id="yg"></div><div class="ylg" id="ylg"></div></div></div>
 <div class="md" id="md" hidden><div class="bx"><h3 id="mh"></h3><input id="mn" data-p="pn" maxlength="256"><input id="mh2" data-p="hn" maxlength="256"><input type="time" id="mtm"><div class="chips" id="chips"></div><select id="mc" style="display:none"><option value="Deen"></option><option value="Health"></option><option value="Personality"></option><option value="Money"></option></select><div class="row"><button class="b p" id="ms" data-i="save"></button><button class="b" id="mx" data-i="cancel"></button><button class="b rd" id="mdl" data-i="del"></button></div></div></div>
 <div class="md" id="wl" hidden><div class="bx" style="text-align:center"><h3>Daily Rutine tracker &amp; Reminder</h3><p data-i="wl"></p><div class="row"><button class="b p" id="wy">☁ Google</button><button class="b" id="wn" data-i="skip"></button></div></div></div>
 <script>
@@ -208,7 +218,7 @@ function toast(m,ms){const t=$("tt");t.textContent=m;t.classList.add("s");clearT
 /* ---- Language: [English, Hindi] ---- */
 let lang=S.lang||"hi";
 const tn=t=>lang=="hi"&&t.hn?t.hn:t.name;
-const D={menu:["Menu","मेनू"],set:["⚙️ Settings","⚙️ सेटिंग"],gen:["🌐 General","🌐 सामान्य"],tz:["Time zone","समय क्षेत्र"],tza:["Auto (device)","ऑटो (डिवाइस)"],snd:["🔔 Sound & alarm","🔔 आवाज़ और अलार्म"],vol:["Volume","आवाज़ का स्तर"],bk:["Backup is automatic: after Google login your data is saved to your own Google Drive.","बैकअप अपने आप: गूगल लॉगिन के बाद डेटा आपके अपने Google Drive में सेव होता है।"],more:["🧰 More","🧰 और"],cpr:["📋 Copy report","📋 रिपोर्ट कॉपी करें"],copied:["Copied ✓","कॉपी हो गया ✓"],rwk:["Weekly report","हफ़्ते की रिपोर्ट"],rmo:["Monthly report","महीने की रिपोर्ट"],ryy:["Yearly report","साल की रिपोर्ट"],yl:["Yearly","सालाना"],shr:["📲 Share with friends","📲 दोस्तों को भेजें"],shd:["Send this app to a friend, or send your full report as a PDF.","ऐप दोस्त को भेजें, या अपनी पूरी रिपोर्ट PDF में भेजें।"],more2:["⋯ More apps","⋯ और ऐप"],pdfw:["📄 Send report PDF on WhatsApp","📄 WhatsApp पर PDF रिपोर्ट भेजें"],pdfd:["⬇ Download report PDF","⬇ PDF रिपोर्ट डाउनलोड करें"],pdfg:["Making PDF…","PDF बन रही है…"],pdfs:["PDF saved — attach it in WhatsApp","PDF सेव हुई — WhatsApp में अटैच करें"],pdfe:["Could not make the PDF","PDF नहीं बन सकी"],pdft:["My Daily Rutine report (PDF)","मेरी Daily Rutine रिपोर्ट (PDF)"],shm:["Check out my Daily Rutine Tracker app: daily routine, reminders and reports.","मेरा Daily Rutine Tracker ऐप देखिए: रोज़ का रूटीन, रिमाइंडर और रिपोर्ट।"],nourl:["Put your app link in APP_URL (top of the script)","अपने ऐप का लिंक APP_URL में डालें (स्क्रिप्ट के ऊपर)"],hn:["Hindi name (optional)","हिंदी नाम (ज़रूरी नहीं)"],
+const D={yleft:["left","बाकी"],yp:["Passed","बीते"],ytd:["Today","आज"],menu:["Menu","मेनू"],set:["⚙️ Settings","⚙️ सेटिंग"],gen:["🌐 General","🌐 सामान्य"],tz:["Time zone","समय क्षेत्र"],tza:["Auto (device)","ऑटो (डिवाइस)"],snd:["🔔 Sound & alarm","🔔 आवाज़ और अलार्म"],vol:["Volume","आवाज़ का स्तर"],bk:["Backup is automatic: after Google login your data is saved to your own Google Drive.","बैकअप अपने आप: गूगल लॉगिन के बाद डेटा आपके अपने Google Drive में सेव होता है।"],more:["🧰 More","🧰 और"],cpr:["📋 Copy report","📋 रिपोर्ट कॉपी करें"],copied:["Copied ✓","कॉपी हो गया ✓"],rwk:["Weekly report","हफ़्ते की रिपोर्ट"],rmo:["Monthly report","महीने की रिपोर्ट"],ryy:["Yearly report","साल की रिपोर्ट"],yl:["Yearly","सालाना"],shr:["📲 Share with friends","📲 दोस्तों को भेजें"],shd:["Send this app to a friend, or send your full report as a PDF.","ऐप दोस्त को भेजें, या अपनी पूरी रिपोर्ट PDF में भेजें।"],more2:["⋯ More apps","⋯ और ऐप"],pdfw:["📄 Send report PDF on WhatsApp","📄 WhatsApp पर PDF रिपोर्ट भेजें"],pdfd:["⬇ Download report PDF","⬇ PDF रिपोर्ट डाउनलोड करें"],pdfg:["Making PDF…","PDF बन रही है…"],pdfs:["PDF saved — attach it in WhatsApp","PDF सेव हुई — WhatsApp में अटैच करें"],pdfe:["Could not make the PDF","PDF नहीं बन सकी"],pdft:["My Daily Rutine report (PDF)","मेरी Daily Rutine रिपोर्ट (PDF)"],shm:["Check out my Daily Rutine Tracker app: daily routine, reminders and reports.","मेरा Daily Rutine Tracker ऐप देखिए: रोज़ का रूटीन, रिमाइंडर और रिपोर्ट।"],nourl:["Put your app link in APP_URL (top of the script)","अपने ऐप का लिंक APP_URL में डालें (स्क्रिप्ट के ऊपर)"],hn:["Hindi name (optional)","हिंदी नाम (ज़रूरी नहीं)"],
 tone:["Alarm tone (5 light · 5 loud) — tap ▶ to preview","अलार्म टोन (5 हल्की · 5 तेज़) — ▶ दबाकर सुनें"],lt:["Light","हल्की"],ld:["Loud","तेज़"],acc:["☁ Google backup","☁ गूगल बैकअप"],rep:["📊 Reports","📊 रिपोर्ट"],rd:["Daily","रोज़"],rw:["Weekly","हफ़्ता"],rm:["Monthly","महीना"],leg:["✔ Done · ✖ Missed · yellow = pending · tap a box: ✔ → ✖ → empty","✔ पूरा · ✖ छूटा · पीला = बाकी · खाने पर टैप: ✔ → ✖ → खाली"],nt:["＋ New task","＋ नया काम"],pn:["Task name","काम का नाम"],save:["Save","सेव"],cancel:["Cancel","रद्द करें"],del:["Delete","हटाएँ"],tnew:["New task","नया काम"],tedit:["Edit task","काम बदलें"],need:["Enter both name and time","नाम और समय दोनों डालें"],delq:["Remove this task?","यह काम हटा दें?"],today:["📅 Today","📅 आज"],done:["done","पूरे"],missed:["missed","छूटे"],th:["Task / Habit","काम / आदत"],dn:["Done","पूरा"],empty:["Add your first task","पहला काम जोड़ें"],curl:["Now","अभी"],ve_na:["Allow microphone: Chrome → Site settings → Microphone","माइक की अनुमति दें: Chrome → साइट सेटिंग → माइक"],ve_net:["Voice needs internet (Chrome sends audio to Google). Check your connection or open in Chrome","आवाज़ पहचान को इंटरनेट चाहिए (Chrome ऑडियो Google को भेजता है)। इंटरनेट जाँचें या Chrome में खोलें"],ve_ns:["Heard nothing, tap mic and speak again","कुछ सुनाई नहीं दिया, माइक दबाकर फिर बोलें"],ve_ac:["No microphone found","माइक नहीं मिला"],ry:["Day","दिन"],rmn:["Month","महीना"],ryr:["Year","साल"],gt:["Monthly progress","महीने का प्रोग्रेस"],gs:["tasks done (till today)","काम पूरे (आज तक)"],of:["of","में से"],up:["⏰ Upcoming task","⏰ आने वाला काम"],tom:["Tomorrow ","कल "],now:[" · now"," · अभी"],inm:[" · in {n} min"," · {n} मिनट बाद"],none:["No tasks","कोई काम नहीं"],skip:["Later","बाद में"],wl:["Log in with Google to back up your routine automatically.","गूगल से लॉगिन करें: रूटीन का बैकअप अपने आप होगा।"],gl:["☁ Google login","☁ गूगल लॉगिन"],gt2:["☁ Tap = sync","☁ टैप = सिंक"],snd1:["🔔 Sound ON","🔔 आवाज़ चालू"],snd0:["🔕 Silent","🔕 शांत"],ring:["{n} min left","{n} मिनट बाकी"],
 vt:["Today's tasks: ","आज के काम: "],vn:["Next task {n} at {t}","अगला काम {n}, समय {t}"],vp:["Previous task {n} at {t}: {s}","पिछला काम {n}, समय {t}: {s}"],sd:["done","पूरा"],sm:["not done","पूरा नहीं"],vw:["Weakest: {n}, {p}%","सबसे कमज़ोर: {n}, {p}%"],vs:["Strongest: {n}, {p}%","सबसे मज़बूत: {n}, {p}%"],vr:["{l}: {d} of {t} done, {p}%","{l}: {t} में से {d} पूरे, {p}%"],vu:["Say: today's task, next, previous, weakest, strongest, daily / weekly / monthly / yearly report","बोलिए: आज का काम, अगला, पिछला, कमज़ोर, मज़बूत, रोज़ / हफ़्ते / महीने / साल की रिपोर्ट"],vno:["Voice not supported on this device","इस डिवाइस में आवाज़ नहीं है"],verr:["Mic error: check permission and internet","माइक एरर: परमिशन और इंटरनेट जाँचें"],net:["Internet needed","इंटरनेट चाहिए"],gf:["Google login failed","गूगल लॉगिन नहीं हुआ"],gback:["Data restored from Google ✓","गूगल से डेटा वापस आया ✓"],gerr:["Sync failed, tap again","सिंक नहीं हुआ, दोबारा टैप करें"],gcid:["Paste Google Client ID","Google Client ID पेस्ट करें"],
 n:{red:["Red","लाल"],green:["Green","हरा"],blue:["Blue","नीला"],dark:["Dark","गहरा"],light:["Light","हल्का"],multi:["Multicolour","बहुरंगी"]}};
@@ -227,7 +237,15 @@ $("tn").innerHTML=`<optgroup label="${tr("lt")}">${[0,1,2,3,4].map(o).join("")}<
 [...$("mc").options].forEach(x=>x.textContent=cn(x.value));
 $("chips").innerHTML=CO.map(k=>`<button type="button" class="chip" data-k="${k}" style="--c:${C[k]}" onclick="cp('${k}')">${CL[k][1]} ${cn(k)}</button>`).join("");cp($("mc").value);
 if(!/\d\d:\d\d/.test($("gb").textContent))st(lg()?tr("gt2"):tr("gl"));
-mb();nbL();R();U();tick()}
+mb();nbL();R();YR();U();tick()}
+/* ---- Year box: 365/366 dots (red = passed, green = today, yellow = left) ---- */
+function YR(){const n=NW(),y=n.getFullYear(),T=new Date(y,n.getMonth(),n.getDate(),12),S0=new Date(y,0,1,12),
+nd=(y%4==0&&y%100!=0)||y%400==0?366:365,td=Math.round((T-S0)/864e5)+1,left=nd-td;
+$("ytile").innerHTML=`<small>${y}</small><b>${td}</b><small>/${nd}</small><small>${left} ${tr("yleft")}</small>`;
+let h="";for(let i=1;i<=nd;i++){const d=new Date(y,0,i),c=i<td?"p":i==td?"t":"f";
+h+=`<i class="${c}" title="${d.toLocaleDateString(loc(),{day:"numeric",month:"short"})}">${i==td?d.getDate():""}</i>`}
+$("yg").innerHTML=h;$("yh").textContent="📆 "+y+" · "+td+"/"+nd;
+$("ylg").innerHTML=`<span style="--d:#ef4444">${tr("yp")} ${td-1}</span><span style="--d:#16a34a">${tr("ytd")}</span><span style="--d:#facc15">${tr("yleft")} ${left}</span>`}
 function setL(){lang=lang=="hi"?"en":"hi";S.lang=lang;sv();applyL()}
 function setF(){S.fmt=S.fmt=="12"?"24":"12";sv();applyL()}
 function setTZ(v){S.tz=TZ_OK.includes(v)?v:"auto";sv();const n=NW();vy=n.getFullYear();vm=n.getMonth();sel=lr=dk(n);applyL()}
@@ -291,7 +309,7 @@ $("mdl").onclick=()=>{if(confirm(tr("delq"))){S.tasks=S.tasks.filter(x=>x.id!=ei
 /* ---- Clock ---- */
 let lr=dk(NW());
 function tick(){const n=NW();$("cb").textContent=n.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:S.fmt=="12"});$("cd").textContent=n.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
-if(dk(n)!=lr){lr=dk(n);sel=lr;vy=n.getFullYear();vm=n.getMonth();R();U()}}
+if(dk(n)!=lr){lr=dk(n);sel=lr;vy=n.getFullYear();vm=n.getMonth();R();YR();U()}}
 setInterval(tick,1000);
 /* ---- Upcoming ---- */
 function nextT(){const n=NW(),nm=n.getHours()*60+n.getMinutes(),A=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time));
@@ -466,5 +484,5 @@ if(first){first=0;if("Notification"in window&&Notification.permission=="default"
 if(lg()&&gid()&&Date.now()>tx&&!bz){bz=1;setTimeout(()=>{bz=0},15000);auth(sync)}});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 applyT();applyL();chk();if(LN())nat();
-try{if(window.caches&&navigator.onLine&&localStorage.getItem("l365v")!="7"){localStorage.setItem("l365v","7");caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>location.reload())}}catch(e){}
+try{if(window.caches&&navigator.onLine&&localStorage.getItem("l365v")!="8"){localStorage.setItem("l365v","8");caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>location.reload())}}catch(e){}
 </script></body></html>
