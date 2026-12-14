@@ -524,4 +524,130 @@ if(lg()&&gid()&&Date.now()>tx&&!bz){bz=1;setTimeout(()=>{bz=0},15000);auth(sync)
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 applyT();applyL();chk();if(LN())nat();
 try{if(window.caches&&navigator.onLine&&localStorage.getItem("l365v")!="9"){localStorage.setItem("l365v","9");caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>location.reload())}}catch(e){}
-</script></body></html>
+</script><!-- iOS PREMIUM THEME: is poore code ko index.html me </body> se theek pehle paste karein -->
+<style>
+:root{--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.45,.64,1)}
+
+/* Premium white + blue */
+body[data-table-theme=blue]{--bg:#f2f5fb;--card:#fff;--tx:#0b1530;--mu:#66718a;--bd:#d5deee;--ac:#007aff;--tod:#e3efff;--hd:#eaf1fd;--g1:#cfe3ff;--g2:#e4eeff;--g3:#dbe8ff}
+
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;
+--gl:color-mix(in srgb,var(--card) 82%,transparent);--gl2:color-mix(in srgb,var(--card) 90%,transparent);
+--gb:color-mix(in srgb,var(--bd) 55%,transparent);
+--sh:0 1px 2px rgba(16,40,90,.05),0 10px 30px -12px rgba(16,60,140,.18);
+transition:background-color .6s var(--ease),color .6s var(--ease)}
+body::before{opacity:.55}
+*{-webkit-tap-highlight-color:transparent}
+
+/* Cards */
+.card{border-radius:24px;padding:16px;margin-bottom:14px}
+.up{border:1px solid var(--gb);border-radius:24px;padding:16px 18px;margin-bottom:14px}
+.up .big{font-size:36px;font-weight:800;letter-spacing:-.03em}
+.ck{background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 82%,#fff),var(--ac) 55%,color-mix(in srgb,var(--ac) 78%,#001a4d));border:0;border-radius:28px;padding:18px;margin-bottom:14px;box-shadow:0 16px 36px -14px color-mix(in srgb,var(--ac) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.ck b{font-size:40px;font-weight:700;letter-spacing:-.02em}.ck span{font-size:13px}
+.hc{border:0;border-radius:18px;background:var(--tod);box-shadow:none}
+.cat{border:1px solid var(--gb);border-radius:16px;padding:8px 2px}
+.gm b,.pr .h b,.pr .hc b{letter-spacing:-.03em}
+.pb{height:6px}.pb div{transition:width .9s var(--ease)}
+
+/* Buttons + inputs */
+.b,.e{border-radius:14px;font-weight:600;box-shadow:0 1px 3px rgba(16,40,90,.08);transition:transform .5s var(--spring),background-color .3s,filter .3s}
+.b:active,.e:active,.chip:active,.hc:active{transform:scale(.93);filter:brightness(.95);transition-duration:.12s}
+.hc,.chip{transition:transform .5s var(--spring),background-color .3s}
+.b.p{background:var(--ac);box-shadow:0 8px 20px -8px var(--ac)}
+input,select,textarea{border-radius:14px;transition:box-shadow .3s,border-color .3s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* Table */
+th,td{border-radius:10px}
+td.c{transition:background-color .35s var(--ease)}
+
+/* iOS frosted dock */
+.dock,#tt{-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8)}
+.dock{background:color-mix(in srgb,var(--card) 68%,transparent);box-shadow:0 14px 40px -12px rgba(10,30,80,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.dock .b{box-shadow:none;border:0;background:transparent}
+.dock .b.on{background:var(--ac)!important}
+
+/* Notification banner */
+#tt{color:var(--tx);background:color-mix(in srgb,var(--card) 80%,transparent);border-radius:22px;box-shadow:0 16px 40px -12px rgba(10,30,80,.35);transform:translate(-50%,-200%);transition:transform .7s var(--ease)}
+#tt.s{transform:translate(-50%,0)}
+
+/* Centre popups */
+.md{place-items:center;padding:16px;background:rgba(8,18,40,.3)}
+.bx{border-radius:28px;box-shadow:0 2px 6px rgba(8,25,70,.1),0 30px 60px -18px rgba(8,25,70,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+
+/* 366 din aur calendar: thoda chhota, behtar shadow */
+#dtile,#ytile{flex-basis:26.4%;zoom:.98;border:1px solid color-mix(in srgb,var(--ac) 22%,transparent);background:linear-gradient(160deg,var(--card),var(--tod));box-shadow:0 1px 2px rgba(10,40,100,.1),0 6px 12px -4px rgba(10,60,160,.22),0 16px 28px -14px rgba(10,60,160,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+#cm .bx,#ym .bx{zoom:.98}
+.cg b{box-shadow:0 1px 3px rgba(10,40,100,.12)}
+.yg i{box-shadow:0 1px 2px rgba(10,30,70,.3),inset 0 1px 1px rgba(255,255,255,.45)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+(()=>{
+/* Akele kholne par sirf jaankari dikhao */
+if(!document.getElementById("tb")){const d=document.createElement("p");d.style.cssText="padding:20px;font:16px/1.6 system-ui";d.textContent="Yeh sirf theme ka patch hai, poora app nahi. Is code ko copy karke apni index.html me </body> se theek pehle paste karein.";document.body.appendChild(d);return}
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ease="cubic-bezier(.32,.72,0,1)";
+
+/* Ek baar blue theme lagao; baad me 🎨 se badal sakte hain */
+try{if(!localStorage.getItem("l365ios")){localStorage.setItem("l365ios","1");S.tableTheme="blue";applyT();sv(1)}}catch(e){}
+const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content="#f2f5fb";
+
+if(calm)return;
+
+/* Har baar alag animation */
+const none={opacity:1,transform:"none",clipPath:"inset(0 0 0 0 round 28px)"};
+const A=[
+ {transform:"scale(.6)"},                              /* popup */
+ {transform:"translateX(-60%)"},                       /* left */
+ {transform:"translateX(60%)"},                        /* right */
+ {transform:"translateY(-35%)"},                       /* upar se */
+ {clipPath:"inset(0 50% 0 50% round 28px)"},           /* split */
+ {clipPath:"inset(50% 0 50% 0 round 28px)"},           /* open */
+ {transform:"perspective(900px) rotateY(70deg)"}       /* flip */
+].map(f=>({...none,opacity:0,...f}));
+let n=0;const next=()=>A[n++%A.length];
+const play=(el,from,ms,delay)=>el.animate([from,none],{duration:ms||650,delay:delay||0,easing:ease,fill:"backwards"});
+
+/* Popup khulna aur band hona */
+document.querySelectorAll(".md,.sh").forEach(m=>{
+ const box=m.querySelector(".bx")||m;let run=[],closing=false;
+ Object.defineProperty(m,"hidden",{configurable:true,
+  get:()=>closing||m.hasAttribute("hidden"),
+  set:v=>{
+   if(!!v===(closing||m.hasAttribute("hidden")))return;
+   run.forEach(a=>a.cancel());run=[];closing=false;m.style.pointerEvents="";
+   if(!v){m.removeAttribute("hidden");
+    if(box!==m)run.push(m.animate([{opacity:0},{opacity:1}],{duration:350}));
+    run.push(play(box,next()));return}
+   closing=true;m.style.pointerEvents="none";
+   const out=box.animate([none,next()],{duration:380,easing:ease,fill:"forwards"});run.push(out);
+   if(box!==m)run.push(m.animate([{opacity:1},{opacity:0}],{duration:380,fill:"forwards"}));
+   out.onfinish=()=>{m.setAttribute("hidden","");closing=false;m.style.pointerEvents="";run.forEach(a=>a.cancel());run=[]};
+  }});
+});
+
+/* Scroll par bhi alag-alag */
+if("IntersectionObserver"in window){
+ const io=new IntersectionObserver(list=>{let i=0;list.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);
+  play(x.target,next(),800,i++*90)})},{threshold:.05});
+ document.querySelectorAll(".w>.ck,.w>.up,.w>.pr,.w>.ntr,.w>.card").forEach(el=>{if(!el.closest(".sh"))io.observe(el)});
+}
+
+/* Tick lagane par spring "pop" */
+const oldTp=window.tp;
+window.tp=(k,id)=>{oldTp(k,id);
+ const c=document.querySelector(`#tb td[onclick="tp('${k}','${id}')"]`);
+const T=[["scale(.5)"],["rotate(-180deg) scale(.6)"],["translateX(-14px)"],["translateX(14px)"],["translateY(-14px)"],["perspective(200px) rotateY(180deg)"]];
+ if(c)c.animate([{transform:T[t++%T.length][0]},{transform:"none"}],{duration:600,easing:"cubic-bezier(.34,1.45,.64,1)"})};
+let t=0;
+
+/* Mahina badalne par table aur calendar */
+["pv","nx"].forEach(id=>document.getElementById(id).addEventListener("click",()=>{const f=next();
+ ["tb","cal"].forEach(x=>play(document.getElementById(x),f,600))}));
+})();
+</script>
+</body></html>
