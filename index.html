@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://api.callmebot.com; frame-src https://accounts.google.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Daily Rutine tracker &amp; Reminder</title><meta name="theme-color" content="#06322f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
 <style>
@@ -47,7 +47,7 @@ td.cnt{min-width:52px;font-size:11px;color:var(--mu)}
 .gb{height:80px;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--tod) 55%,transparent);border-radius:4px;overflow:hidden}.gb div{width:100%}
 .gn{margin-top:3px;color:var(--mu)}.gn.s{color:var(--ac);font-weight:900}
 .nb{width:100%;padding:15px;font-size:17px;margin-bottom:10px}
-.ntr{display:flex;gap:8px;margin-bottom:10px}.ntr .nb{margin:0;flex:1 1 0;min-width:0}.ntr .bk2{flex:0 0 34%;font-size:14px;padding:8px 6px}
+.ntr{display:flex;gap:8px;margin-bottom:10px}.ntr .nb{margin:0;flex:1 1 0;min-width:0}.ntr .bk2{flex:0 0 21%;font-size:12px;padding:6px 3px;line-height:1.2}
 textarea{width:100%;min-height:220px;margin:4px 0 8px;padding:11px;border-radius:12px;border:1px solid var(--gb);background:var(--gl2);color:var(--tx);font:inherit;font-size:14px;resize:vertical}
 .cal{padding:6px;margin:0}.ch{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px;margin-bottom:4px}.ch button{border:0;background:none;color:var(--ac);font-size:18px;padding:0 6px;cursor:pointer}.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.cg i{font-style:normal;font-size:8px;color:var(--mu)}.cg b{font-size:10px;font-weight:600;padding:5px 0;border-radius:5px;cursor:pointer;border:1px solid transparent}.cg b.tod{border-color:var(--ac);font-weight:900}.cg b.sel{background:var(--ac)!important;color:#fff}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
@@ -85,12 +85,17 @@ input[type=range]{padding:0;accent-color:var(--ac)}
 .ylg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:11px;color:var(--mu)}
 .ylg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--d)}
 #ym .bx{max-width:min(380px,100%);max-height:calc(100vh - 40px)}
+.dch{display:flex;gap:4px;margin:4px 0 10px}.dch button{flex:1;min-width:0;font:inherit;font-weight:700;font-size:12px;color:var(--tx);border:1.5px solid var(--ac);background:transparent;border-radius:10px;padding:9px 0;cursor:pointer}.dch button.sel{background:var(--ac);color:#fff}
+.wab{border:1.5px solid var(--gb);border-radius:14px;padding:10px;margin:4px 0 10px;background:var(--gl)}.wab label{display:flex;align-items:center;gap:8px;font-weight:700;margin:2px 0 6px}.wab input[type=tel],.wab input[type=text]{margin:4px 0}.wab .mu{margin-top:2px}
+input[type=checkbox]{width:20px;height:20px;margin:0;padding:0;flex:0 0 auto;accent-color:var(--ac)}
+td.c.off{background:color-mix(in srgb,var(--bd) 18%,transparent);cursor:default;opacity:.45;font-weight:400}
+#tt{cursor:pointer}
 </style></head>
 <body><div id="tt"></div><div class="w">
 <div class="ck"><div><b id="cb"></b><span id="cd" style="display:block"></span></div></div>
 <div class="up" id="up"></div>
 <div class="pr"><div class="card h"><div class="hp"><span class="mu" id="pl"></span><b id="p">0%</b><span id="s" class="mu"></span><div class="pb"><div id="pg"></div></div></div><div class="hc" id="dtile" onclick="$('cm').hidden=false"></div><div class="hc" id="ytile" onclick="YR();$('ym').hidden=false"></div><div class="hr" id="hr"></div></div><div class="cats" id="ct"></div></div>
-<div class="ntr"><button class="b p nb" id="nt" data-i="nt"></button><button class="b nb bk2" id="blb" onclick="blOpen()" data-i="bl"></button></div>
+<div class="ntr"><button class="b p nb" id="nt" data-i="nt"></button><button class="b nb bk2" id="blb" onclick="blOpen()" data-i="blb2"></button><button class="b nb bk2" id="dfb" onclick="dfAdd()" data-i="dfb"></button></div>
 <div class="card"><div class="n"><button class="b" id="pv">‹</button><span id="dt"></span><button class="b" id="nx">›</button></div><div class="lg" data-i="leg"></div><div class="wrap"><table id="tb"></table></div></div>
 <div class="card" id="gr"></div>
 </div>
@@ -144,45 +149,33 @@ input[type=range]{padding:0;accent-color:var(--ac)}
 <div class="mu" data-i="blh"></div><textarea id="blt" spellcheck="false"></textarea>
 <div class="bar"><button class="b" onclick="copyT($('blt').value)" data-i="blcp"></button><button class="b" onclick="$('blt').value=''" data-i="blcl"></button></div>
 <div class="bar"><button class="b" onclick="blSave(0)" data-i="bladd"></button><button class="b p" onclick="blSave(1)" data-i="blrep"></button></div></div></div>
-<div class="md" id="md" hidden><div class="bx"><h3 id="mh"></h3><input id="mn" data-p="pn" maxlength="256"><input id="mh2" data-p="hn" maxlength="256"><input type="time" id="mtm"><div class="chips" id="chips"></div><select id="mc" style="display:none"><option value="Deen"></option><option value="Health"></option><option value="Personality"></option><option value="Money"></option></select><div class="row"><button class="b p" id="ms" data-i="save"></button><button class="b" id="mx" data-i="cancel"></button><button class="b rd" id="mdl" data-i="del"></button></div></div></div>
+<div class="md" id="md" hidden><div class="bx"><h3 id="mh"></h3><input id="mn" data-p="pn" maxlength="256"><input id="mh2" data-p="hn" maxlength="256"><input type="time" id="mtm"><div class="mu" data-i="dayl"></div><div class="dch" id="dch"></div><div class="wab"><label><input type="checkbox" id="mwa"><span data-i="wal"></span></label><div id="wab2"><input type="tel" id="mwn" inputmode="numeric" maxlength="16" data-p="wan"><input type="text" id="mwk" maxlength="40" autocomplete="off" data-p="wak"><label><input type="checkbox" id="mwall"><span data-i="waall"></span></label><div class="mu" data-i="wah"></div></div></div><div class="chips" id="chips"></div><select id="mc" style="display:none"><option value="Deen"></option><option value="Health"></option><option value="Personality"></option><option value="Money"></option></select><div class="row"><button class="b p" id="ms" data-i="save"></button><button class="b" id="mx" data-i="cancel"></button><button class="b rd" id="mdl" data-i="del"></button></div></div></div>
 <div class="md" id="wl" hidden><div class="bx" style="text-align:center"><h3>Daily Rutine tracker &amp; Reminder</h3><p data-i="wl"></p><div class="row"><button class="b p" id="wy">☁ Google</button><button class="b" id="wn" data-i="skip"></button></div></div></div>
 <script>
 const G="PASTE_CLIENT_ID_HERE";
-const T=`d0|🌅 Wake up, Miswak & Wudu · 10 min|05:00|Personality
-d1|🕌 Tahajjud / Nafl · 15 min|05:10|Deen
-d2|🏋️ Light Exercise · 15 min|05:25|Health
-d3|🤲 Dhikr / Dua · 10 min|05:40|Deen
-d4|🕌 Fajr Prayer · 15 min|05:50|Deen
-d5|📖 Quran: 50 Ayat & Understanding · 30 min|06:05|Deen
-d6|🚿 Shower, Skincare & Haircare · 25 min|06:35|Health
-d7|🍽️ Healthy Breakfast · 15 min|07:00|Health
-d8|📝 Daily Planning · 15 min|07:15|Personality
-d9|🏪 Open the Shop (Taal) · 15 min|07:45|Money
-d10|🧹 Shop Cleaning · 30 min|08:00|Money
-d11|🧾 Accounts / Ledger · 30 min|08:30|Money
-d12|💰 Business & Income Work · 2 hours|09:00|Money
-d13|📚 Learn a High-Income Skill · 30 min|11:00|Money
-d14|🗣️ Mirror Speaking / Communication Practice · 15 min|11:30|Personality
-d15|💼 Business & Customer Handling · 1 hour|11:45|Money
-d16|🔒 Close the Shop|12:45|Money
-d17|🕌 Zuhr Prayer · 15 min|13:05|Deen
-d18|🍛 Lunch · 20 min|13:20|Health
-d19|😴 Qailulah / Short Nap · 20 min|13:40|Health
-d20|🏪 Reopen the Shop|14:00|Money
-d21|💼 Business Work · 1 hr 35 min|14:15|Money
-d22|🕌 Asr Prayer · 15 min|15:55|Deen
-d23|💼 Business Work · 50 min|16:10|Money
-d24|🕌 Maghrib Prayer · 15 min|17:05|Deen
-d25|💼 Orders / Customers / Business Planning · 1 hr 10 min|17:20|Money
-d26|🌿 Personal Time / Relaxation · 30 min|18:30|Personality
-d27|🍽️ Dinner · 30 min|19:00|Health
-d28|🕌 Isha Prayer · 30 min|19:45|Deen
-d29|📖 Islamic Studies at Masjid · 30 min|20:30|Deen
-d30|📘 Islamic Book / Self-Reflection · 20 min|21:00|Deen
-d31|📵 Switch Off Mobile Completely|21:00|Personality
-d32|🧴 Night Self-Care · 20 min|21:20|Personality
-d33|😴 Sleep|22:00|Health`.split("\n").map(r=>{r=r.split("|");return{id:r[0],name:r[1],time:r[2],cat:r[3],days:"all",order:+r[0].slice(1)}});
-const HN={d0:"🌅 जागना, मिस्वाक़ और वुज़ू · 10 मिनट",d1:"🕌 तहज्जुद / नफ़्ल · 15 मिनट",d2:"🏋️ हल्की कसरत · 15 मिनट",d3:"🤲 ज़िक्र / दुआ · 10 मिनट",d4:"🕌 फ़ज्र की नमाज़ · 15 मिनट",d5:"📖 क़ुरआन: 50 आयात और समझ · 30 मिनट",d6:"🚿 नहाना, स्किनकेयर और बालों की देखभाल · 25 मिनट",d7:"🍽️ सेहतमंद नाश्ता · 15 मिनट",d8:"📝 दिन की योजना · 15 मिनट",d9:"🏪 दुकान खोलना (ताला) · 15 मिनट",d10:"🧹 दुकान की सफ़ाई · 30 मिनट",d11:"🧾 हिसाब / खाता-बही · 30 मिनट",d12:"💰 कारोबार और कमाई का काम · 2 घंटे",d13:"📚 ज़्यादा कमाई वाली स्किल सीखना · 30 मिनट",d14:"🗣️ शीशे के सामने बोलना / बातचीत का अभ्यास · 15 मिनट",d15:"💼 कारोबार और ग्राहक संभालना · 1 घंटा",d16:"🔒 दुकान बंद करना",d17:"🕌 ज़ुहर की नमाज़ · 15 मिनट",d18:"🍛 दोपहर का खाना · 20 मिनट",d19:"😴 क़ैलूला / छोटी झपकी · 20 मिनट",d20:"🏪 दुकान दोबारा खोलना",d21:"💼 कारोबार का काम · 1 घंटा 35 मिनट",d22:"🕌 अस्र की नमाज़ · 15 मिनट",d23:"💼 कारोबार का काम · 50 मिनट",d24:"🕌 मग़रिब की नमाज़ · 15 मिनट",d25:"💼 ऑर्डर / ग्राहक / कारोबार की योजना · 1 घंटा 10 मिनट",d26:"🌿 निजी समय / आराम · 30 मिनट",d27:"🍽️ रात का खाना · 30 मिनट",d28:"🕌 इशा की नमाज़ · 30 मिनट",d29:"📖 मस्जिद में इस्लामी तालीम · 30 मिनट",d30:"📘 इस्लामी किताब / आत्म-चिंतन · 20 मिनट",d31:"📵 मोबाइल पूरी तरह बंद करना",d32:"🧴 रात की देखभाल · 20 मिनट",d33:"😴 सोना"};
+/* Apna WhatsApp number yahan likh sakte hain (jaise "919876543210"). Khali chhodne par har user apna number app me khud dalega. */
+const WA_DEFAULT="";
+function waNum(v){let d=String(v||"").replace(/\D/g,"");if(d.length==11&&d[0]=="0")d=d.slice(1);if(d.length==10)d="91"+d;return /^\d{11,15}$/.test(d)?d:""}
+function cd(d){if(!Array.isArray(d))return"all";const a=[...new Set(d.map(Number).filter(x=>Number.isInteger(x)&&x>=0&&x<=6))].sort();return a.length==0||a.length==7?"all":a}
+const T=`d0|⏰ Wake up · 5 min|05:00|Personality
+d1|🚿 Get fresh (brush, wash) · 20 min|05:10|Health
+d2|🙏 Worship / Prayer · 30 min|05:30|Deen
+d3|🏋️ Exercise · 30 min|06:00|Health
+d4|😌 Rest · 15 min|06:30|Health
+d5|🛁 Bath · 20 min|06:50|Health
+d6|🍽️ Breakfast · 30 min|07:20|Health
+d7|💼 Duty starts (9 to 5)|09:00|Money
+d8|🍛 Lunch · 30 min|13:00|Health
+d9|😴 Afternoon rest · 30 min|13:30|Health
+d10|💼 Back to work|14:00|Money
+d11|🏁 Duty ends|17:00|Money
+d12|👨‍👩‍👧 Time with family · 2 hrs|17:30|Personality
+d13|🍽️ Dinner · 30 min|19:30|Health
+d14|📖 Book reading · 30 min|20:15|Personality
+d15|📝 Review of the whole day · 15 min|21:00|Personality
+d16|🗓️ Plan for next day · 15 min|21:20|Personality
+d17|😴 Sleep|22:00|Health`.split("\n").map(r=>{r=r.split("|");return{id:r[0],name:r[1],time:r[2],cat:r[3],days:"all",wa:false,order:+r[0].slice(1)}});
+const HN={d0:"⏰ सुबह जल्दी उठना · 5 मिनट",d1:"🚿 फ्रेश होना (ब्रश, मुँह-हाथ धोना) · 20 मिनट",d2:"🙏 पूजा / इबादत · 30 मिनट",d3:"🏋️ कसरत · 30 मिनट",d4:"😌 आराम · 15 मिनट",d5:"🛁 नहाना · 20 मिनट",d6:"🍽️ नाश्ता · 30 मिनट",d7:"💼 ड्यूटी शुरू (9 से 5)",d8:"🍛 दोपहर का खाना · 30 मिनट",d9:"😴 दोपहर का आराम · 30 मिनट",d10:"💼 फिर से काम",d11:"🏁 ड्यूटी खत्म",d12:"👨‍👩‍👧 परिवार के साथ समय · 2 घंटे",d13:"🍽️ रात का खाना · 30 मिनट",d14:"📖 किताब पढ़ना · 30 मिनट",d15:"📝 पूरे दिन का जायज़ा · 15 मिनट",d16:"🗓️ अगले दिन की योजना · 15 मिनट",d17:"😴 सोना"};
 const DEF={};T.forEach(t=>{DEF[t.id]=t.name;t.hn=HN[t.id]||""});
 const CL={Deen:["Worship","🕌","इबादत"],Health:["Health","❤️","सेहत"],Personality:["Self","🙂","स्वयं"],Money:["Wealth","💰","धन"]},CO=["Deen","Health","Personality","Money"],C={Deen:"#13b27a",Money:"#ea7a0c",Health:"#3b82f6",Personality:"#8b5cf6"},K="life365_v2",$=i=>document.getElementById(i);
 /* ---- Theme order for the dock button: red → green → blue → dark → light → multicolour ---- */
@@ -195,7 +188,7 @@ function clean(j){
  const ids=new Set(),tasks=[];
  j.tasks.slice(0,200).forEach((t,i)=>{if(!t||typeof t!=="object")return;
   let id=String(t.id||"").replace(/[^\w-]/g,"").slice(0,30);if(!id||ids.has(id))id="t"+Date.now()+i;ids.add(id);
-  tasks.push({id,name:String(t.name||"").slice(0,256),hn:String(t.hn||(HN[id]&&t.name===DEF[id]?HN[id]:"")).slice(0,256),time:fix(t.time),cat:CL[t.cat]?t.cat:"Personality",days:"all",order:Number.isFinite(+t.order)?+t.order:i})});
+  tasks.push({id,name:String(t.name||"").slice(0,256),hn:String(t.hn||(HN[id]&&t.name===DEF[id]?HN[id]:"")).slice(0,256),time:fix(t.time),cat:CL[t.cat]?t.cat:"Personality",days:cd(t.days),wa:!!t.wa,order:Number.isFinite(+t.order)?+t.order:i})});
  const marks={};
  for(const k of Object.keys(j.marks).slice(0,50000)){const v=j.marks[k];
   if(/^\d{4}-\d{2}-\d{2}\|[\w-]{1,30}$/.test(k)&&(v==="done"||v==="missed"))marks[k]=v}
@@ -203,9 +196,9 @@ function clean(j){
   fmt:j.fmt=="12"?"12":"24",tone:(+j.tone>=0&&+j.tone<=9)?Math.floor(+j.tone):0,
   vol:Number.isFinite(+j.vol)?Math.max(0,Math.min(100,+j.vol)):100,
   tz:TZ_OK.includes(j.tz)?j.tz:"auto",
-  lang:j.lang=="en"?"en":"hi",vl:j.vl=="phone"?"phone":"app",tableTheme:TH.includes(j.tableTheme)?j.tableTheme:"green"}}
+  lang:j.lang=="en"?"en":"hi",vl:j.vl=="phone"?"phone":"app",tableTheme:TH.includes(j.tableTheme)?j.tableTheme:"green",wa:j.wa==null?WA_DEFAULT:waNum(j.wa),wk:/^[\w-]{1,40}$/.test(String(j.wk||""))?String(j.wk):""}}
 let S;try{S=clean(JSON.parse(localStorage.getItem(K)))}catch(e){S=null}
-if(!S||!S.tasks)S={tasks:T,marks:{},types:{},reasons:{},lead:"5",version:2,ts:0,tz:"auto",vol:100,tableTheme:"green"};
+if(!S||!S.tasks)S={tasks:T,marks:{},types:{},reasons:{},lead:"5",version:2,ts:0,tz:"auto",vol:100,tableTheme:"green",wa:waNum(WA_DEFAULT),wk:""};
 S.fmt=S.fmt||"24";S.tone=S.tone||0;if(S.vol==null)S.vol=100;
 S.tasks.forEach(t=>{t.time=fix(t.time);if(!CL[t.cat])t.cat="Personality"});
 function fix(t){t=String(t).replace(/[०-९]/g,c=>"०१२३४५६७८९".indexOf(c));const m=t.match(/(\d{1,2})\D+(\d{1,2})/)||t.match(/(\d{1,2})()/);let h=m?+m[1]:0,mi=m&&m[2]?+m[2]:0;if(/pm/i.test(t)&&h<12)h+=12;if(/am/i.test(t)&&h==12)h=0;return p2(Math.min(h,23))+":"+p2(Math.min(mi,59))}
@@ -215,6 +208,9 @@ let vy=NW().getFullYear(),vm=NW().getMonth();
 function p2(n){return String(n).padStart(2,"0")}
 const dk=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),mn=s=>{const p=fix(s).split(":");return +p[0]*60+ +p[1]},hm=()=>{const n=NW();return p2(n.getHours())+":"+p2(n.getMinutes())};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const WDC={};function wkd(k){return k in WDC?WDC[k]:(WDC[k]=new Date(k+"T12:00:00").getDay())}
+function ton(t,k){return t.days==="all"||!Array.isArray(t.days)||t.days.includes(wkd(k))}
+const AD=k=>S.tasks.filter(t=>ton(t,k));
 const lg=()=>localStorage.getItem("l365g")=="1",mu=()=>localStorage.getItem("l365m")=="1";
 const fm=t=>{if(S.fmt!="12")return t;const h=+t.slice(0,2);return ((h+11)%12+1)+":"+t.slice(3)+(h<12?" AM":" PM")};
 let dirty=0;
@@ -232,8 +228,10 @@ bl:["📋 Paste / Copy","📋 पेस्ट / कॉपी"],blh:["One task pe
 wp:["🖼 Save as wallpaper","🖼 वॉलपेपर के रूप में सेव करें"],wph:["After saving: Gallery → this image → Set as wallpaper","सेव के बाद: गैलरी → यह फ़ोटो → वॉलपेपर के रूप में सेट करें"],wps:["Wallpaper image saved ✓","वॉलपेपर फ़ोटो सेव हुई ✓"],wpe:["Could not make the image","फ़ोटो नहीं बन सकी"],
 tone:["Alarm tone (5 light · 5 loud) — tap ▶ to preview","अलार्म टोन (5 हल्की · 5 तेज़) — ▶ दबाकर सुनें"],lt:["Light","हल्की"],ld:["Loud","तेज़"],acc:["☁ Google backup","☁ गूगल बैकअप"],rep:["📊 Reports","📊 रिपोर्ट"],rd:["Daily","रोज़"],rw:["Weekly","हफ़्ता"],rm:["Monthly","महीना"],leg:["✔ Done · ✖ Missed · yellow = pending · tap a box: ✔ → ✖ → empty","✔ पूरा · ✖ छूटा · पीला = बाकी · खाने पर टैप: ✔ → ✖ → खाली"],nt:["＋ New task","＋ नया काम"],pn:["Task name","काम का नाम"],save:["Save","सेव"],cancel:["Cancel","रद्द करें"],del:["Delete","हटाएँ"],tnew:["New task","नया काम"],tedit:["Edit task","काम बदलें"],need:["Enter both name and time","नाम और समय दोनों डालें"],delq:["Remove this task?","यह काम हटा दें?"],today:["📅 Today","📅 आज"],done:["done","पूरे"],missed:["missed","छूटे"],th:["Task / Habit","काम / आदत"],dn:["Done","पूरा"],empty:["Add your first task","पहला काम जोड़ें"],curl:["Now","अभी"],ve_na:["Allow microphone: Chrome → Site settings → Microphone","माइक की अनुमति दें: Chrome → साइट सेटिंग → माइक"],ve_net:["Voice needs internet (Chrome sends audio to Google). Check your connection or open in Chrome","आवाज़ पहचान को इंटरनेट चाहिए (Chrome ऑडियो Google को भेजता है)। इंटरनेट जाँचें या Chrome में खोलें"],ve_ns:["Heard nothing, tap mic and speak again","कुछ सुनाई नहीं दिया, माइक दबाकर फिर बोलें"],ve_ac:["No microphone found","माइक नहीं मिला"],ry:["Day","दिन"],rmn:["Month","महीना"],ryr:["Year","साल"],gt:["Monthly progress","महीने का प्रोग्रेस"],gs:["tasks done (till today)","काम पूरे (आज तक)"],of:["of","में से"],up:["⏰ Upcoming task","⏰ आने वाला काम"],tom:["Tomorrow ","कल "],now:[" · now"," · अभी"],inm:[" · in {n} min"," · {n} मिनट बाद"],none:["No tasks","कोई काम नहीं"],skip:["Later","बाद में"],wl:["Log in with Google to back up your routine automatically.","गूगल से लॉगिन करें: रूटीन का बैकअप अपने आप होगा।"],gl:["☁ Google login","☁ गूगल लॉगिन"],gt2:["☁ Tap = sync","☁ टैप = सिंक"],snd1:["🔔 Sound ON","🔔 आवाज़ चालू"],snd0:["🔕 Silent","🔕 शांत"],ring:["{n} min left","{n} मिनट बाकी"],
 vt:["Today's tasks: ","आज के काम: "],vn:["Next task {n} at {t}","अगला काम {n}, समय {t}"],vp:["Previous task {n} at {t}: {s}","पिछला काम {n}, समय {t}: {s}"],sd:["done","पूरा"],sm:["not done","पूरा नहीं"],vw:["Weakest: {n}, {p}%","सबसे कमज़ोर: {n}, {p}%"],vs:["Strongest: {n}, {p}%","सबसे मज़बूत: {n}, {p}%"],vr:["{l}: {d} of {t} done, {p}%","{l}: {t} में से {d} पूरे, {p}%"],vu:["Ask: what's the task now?","पूछिए: अभी का काम क्या है?"],vno:["Voice not supported on this device","इस डिवाइस में आवाज़ नहीं है"],verr:["Mic error: check permission and internet","माइक एरर: परमिशन और इंटरनेट जाँचें"],net:["Internet needed","इंटरनेट चाहिए"],gf:["Google login failed","गूगल लॉगिन नहीं हुआ"],gback:["Data restored from Google ✓","गूगल से डेटा वापस आया ✓"],gerr:["Sync failed, tap again","सिंक नहीं हुआ, दोबारा टैप करें"],gcid:["Paste Google Client ID","Google Client ID पेस्ट करें"],
-n:{red:["Red","लाल"],green:["Green","हरा"],blue:["Blue","नीला"],dark:["Dark","गहरा"],light:["Light","हल्का"],multi:["Multicolour","बहुरंगी"]}};
+dayl:["Which days?","किन दिनों में करना है?"],dayn:["Pick at least one day","कम से कम एक दिन चुनें"],wal:["📲 Get notification on WhatsApp","📲 WhatsApp पर नोटिफिकेशन पाएँ"],wan:["WhatsApp number (10 digits)","WhatsApp नंबर (10 अंक)"],wak:["CallMeBot API key (for automatic sending)","CallMeBot API key (अपने-आप भेजने के लिए)"],waall:["Apply to all tasks","सभी कामों पर लागू करें"],wah:["With the key, messages go automatically while the app is running. Without it, a tap-to-send WhatsApp link appears. Free key: callmebot.com → WhatsApp API.","key डालने पर ऐप चालू रहते मैसेज अपने-आप जाता है। बिना key के WhatsApp भेजने का टैप-लिंक आता है। फ्री key: callmebot.com → WhatsApp API।"],wat:["Tap here to send on WhatsApp","WhatsApp पर भेजने के लिए यहाँ टैप करें"],wan2:["Enter a valid WhatsApp number","सही WhatsApp नंबर डालें"],dfb:["⚡ Default","⚡ डिफ़ॉल्ट"],blb2:["📋 Paste","📋 पेस्ट"],dfq:["Add the default daily routine ({n} tasks)? Tasks already in your list are skipped.","डिफ़ॉल्ट रोज़ का रूटीन ({n} काम) जोड़ें? जो काम लिस्ट में पहले से हैं वे छोड़ दिए जाएँगे।"],dfok:["{n} default tasks added ✓","{n} डिफ़ॉल्ट काम जुड़े ✓"],dfno:["All default tasks are already in your list","सारे डिफ़ॉल्ट काम पहले से लिस्ट में हैं"],n:{red:["Red","लाल"],green:["Green","हरा"],blue:["Blue","नीला"],dark:["Dark","गहरा"],light:["Light","हल्का"],multi:["Multicolour","बहुरंगी"]}};
 const L=()=>lang=="hi"?1:0;
+const WS=()=>[0,1,2,3,4,5,6].map(i=>new Date(2023,0,1+i).toLocaleDateString(loc(),{weekday:"short"}));
+const dsTxt=t=>t.days==="all"?"":" · 📆 "+t.days.map(i=>WS()[i]).join(" ");
 function tr(k,o){let s=D[k][L()];if(o)for(const x in o)s=s.replace("{"+x+"}",()=>o[x]);return s}
 const cn=k=>CL[k][lang=="hi"?2:0],loc=()=>lang=="hi"?"hi-IN":"en-US",WD=()=>lang=="hi"?["र","सो","मं","बु","गु","शु","श"]:["S","M","T","W","T","F","S"];
 const TNM=[["Breeze","ब्रीज़"],["Chime","घंटी"],["Piano","पियानो"],["Birds","चिड़िया"],["Bell","बेल"],["Siren","सायरन"],["Rooster","मुर्गा"],["Beep Beep","बीप बीप"],["Horn","हॉर्न"],["Rocket","रॉकेट"]];
@@ -283,32 +281,33 @@ const L=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time)||a.order-b.order);
 let h="<tr><th class='nm'>"+tr("th")+"</th>";
 for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i);h+=`<th class="${k==td?"tod":""}" onclick="sel='${k}';R()">${i}<i>${WD()[new Date(y,mo,i).getDay()]}</i></th>`}
 h+="<th>"+tr("dn")+"</th></tr>";
-L.forEach(t=>{let c="",dc=0,el=0;for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i),v=S.marks[k+"|"+t.id];if(k<=td)el++;if(v=="done")dc++;
+L.forEach(t=>{let c="",dc=0,el=0;for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i),v=S.marks[k+"|"+t.id];if(!ton(t,k)){c+=`<td class="c off">–</td>`;continue}if(k<=td)el++;if(v=="done")dc++;
 c+=`<td class="c ${v=="done"?"s1":v=="missed"?"s3":k<=td?"s2":""}${k==td?" tod":""}" style="--c:${C[t.cat]}" onclick="tp('${k}','${t.id}')">${v=="done"?"✔":v=="missed"?"✖":""}</td>`}
-h+=`<tr><td class="nm" style="--c:${C[t.cat]}"><button class="e" onclick="op('${t.id}')">✎</button><b>${esc(tn(t))}</b><small>⏰ ${fm(t.time)} · ${cn(t.cat)}</small></td>${c}<td class="cnt">${dc}/${el}</td></tr>`});
+h+=`<tr><td class="nm" style="--c:${C[t.cat]}"><button class="e" onclick="op('${t.id}')">✎</button><b>${esc(tn(t))}</b><small>⏰ ${fm(t.time)} · ${cn(t.cat)}${dsTxt(t)}${t.wa?" · 📲":""}</small></td>${c}<td class="cnt">${dc}/${el}</td></tr>`});
 if(!n)h+="<tr><td class='nm' colspan='"+(nd+2)+"'>"+tr("empty")+"</td></tr>";
 $("tb").innerHTML=h;
-let dn=0,ms=0;S.tasks.forEach(t=>{const m=S.marks[sel+"|"+t.id];if(m=="done")dn++;if(m=="missed")ms++});
-const p=n?Math.round(dn/n*100):0;$("p").textContent=p+"%";$("pg").style.width=p+"%";$("s").textContent=" "+dn+"/"+n+" "+tr("done")+" · "+ms+" "+tr("missed");$("pl").textContent=sel==td?tr("today"):"📅 "+sel;
-$("ct").innerHTML=CO.map(k=>{const a=S.tasks.filter(t=>t.cat==k),d=a.filter(t=>S.marks[sel+"|"+t.id]=="done").length,q=a.length?Math.round(d/a.length*100):0;return `<div class="cat" style="--c:${C[k]}"><span>${CL[k][1]} ${cn(k)}</span><b>${a.length?q+"%":"–"}</b><small>${d}/${a.length}</small><div class="pb"><div style="width:${q}%"></div></div></div>`}).join("");
+const SA=AD(sel),na=SA.length;let dn=0,ms=0;SA.forEach(t=>{const m=S.marks[sel+"|"+t.id];if(m=="done")dn++;if(m=="missed")ms++});
+const p=na?Math.round(dn/na*100):0;$("p").textContent=p+"%";$("pg").style.width=p+"%";$("s").textContent=" "+dn+"/"+na+" "+tr("done")+" · "+ms+" "+tr("missed");$("pl").textContent=sel==td?tr("today"):"📅 "+sel;
+$("ct").innerHTML=CO.map(k=>{const a=SA.filter(t=>t.cat==k),d=a.filter(t=>S.marks[sel+"|"+t.id]=="done").length,q=a.length?Math.round(d/a.length*100):0;return `<div class="cat" style="--c:${C[k]}"><span>${CL[k][1]} ${cn(k)}</span><b>${a.length?q+"%":"–"}</b><small>${d}/${a.length}</small><div class="pb"><div style="width:${q}%"></div></div></div>`}).join("");
 $("dt").textContent=mname;
 {const sd=new Date(sel+"T12:00:00"),sy=sd.getFullYear(),sm=sd.getMonth(),now=NW();now.setHours(12,0,0,0);
-const ds=(a,b)=>a>b?0:Math.round((b-a)/864e5)+1,
-mEnd=new Date(sy,sm+1,0,12),yEnd=new Date(sy,11,31,12),
-md=ds(new Date(sy,sm,1,12),now<mEnd?now:mEnd),yd=ds(new Date(sy,0,1,12),now<yEnd?now:yEnd);
+const mEnd=new Date(sy,sm+1,0,12),yEnd=new Date(sy,11,31,12),
+cw=[0,1,2,3,4,5,6].map(w=>S.tasks.filter(t=>t.days==="all"||t.days.includes(w)).length),
+cnt=(a,b)=>{let s=0;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))s+=cw[d.getDay()];return s},
+md=cnt(new Date(sy,sm,1,12),now<mEnd?now:mEnd),yd=cnt(new Date(sy,0,1,12),now<yEnd?now:yEnd),TM={};S.tasks.forEach(t=>TM[t.id]=t);
 let dd=0,mdn=0,ydn=0;const ym=sel.slice(0,7),yy=sel.slice(0,4);
-for(const k in S.marks){if(S.marks[k]!="done")continue;const d=k.slice(0,10);if(d>td)continue;if(d.startsWith(yy))ydn++;if(d.startsWith(ym))mdn++;if(d==sel)dd++}
-const pc=(a,b)=>b&&n?Math.round(a/(b*n)*1000)/10:0,c=(l,a,b)=>{const q=pc(a,b);return `<div><small>${l}</small><b>${q}%</b><small>${a}/${b*n}</small><div class="pb"><div style="width:${q}%"></div></div></div>`};
-$("hr").innerHTML=c(tr("ry"),dd,1)+c(tr("rmn"),mdn,md)+c(tr("ryr"),ydn,yd)}
+for(const k in S.marks){if(S.marks[k]!="done")continue;const d=k.slice(0,10),tk=TM[k.slice(11)];if(d>td||!tk||!ton(tk,d))continue;if(d.startsWith(yy))ydn++;if(d.startsWith(ym))mdn++;if(d==sel)dd++}
+const pc=(a,b)=>b?Math.round(a/b*1000)/10:0,c=(l,a,b)=>{const q=pc(a,b);return `<div><small>${l}</small><b>${q}%</b><small>${a}/${b}</small><div class="pb"><div style="width:${q}%"></div></div></div>`};
+$("hr").innerHTML=c(tr("ry"),dd,na)+c(tr("rmn"),mdn,md)+c(tr("ryr"),ydn,yd)}
 let cal=`<div class="ch"><button onclick="$('pv').click()">‹</button><span onclick="$('dt').click()">${new Date(y,mo,1).toLocaleDateString(loc(),{month:"short",year:"2-digit"})}</span><button onclick="$('nx').click()">›</button></div><div class="cg">`+WD().map(w=>`<i>${w}</i>`).join("");
 for(let i=0;i<new Date(y,mo,1).getDay();i++)cal+="<u></u>";
-for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i);let c=0;S.tasks.forEach(t=>{if(S.marks[k+"|"+t.id]=="done")c++});const pc=n?c/n*100:0;
+for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i);const A_=AD(k);let c=0;A_.forEach(t=>{if(S.marks[k+"|"+t.id]=="done")c++});const pc=A_.length?c/A_.length*100:0;
 cal+=`<b class="${k==td?"tod ":""}${k==sel?"sel":""}" style="background:color-mix(in srgb,var(--ac) ${Math.round(pc*.6)}%,transparent)" onclick="sel='${k}';R();$('cm').hidden=true">${i}</b>`}
 $("cal").innerHTML=cal+"</div>";
 {const t=NW();$("dtile").innerHTML=`<small>${t.toLocaleDateString(loc(),{month:"long"})}</small><b>${t.getDate()}</b><small>${t.toLocaleDateString(loc(),{weekday:"long"})}</small><small>📅</small>`}
 let bars="",tot=0,den=0;
-for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i);let c=0;S.tasks.forEach(t=>{if(S.marks[k+"|"+t.id]=="done")c++});
-const pc=n?Math.round(c/n*100):0,past=k<=td;if(past){tot+=c;den+=n}
+for(let i=1;i<=nd;i++){const k=y+"-"+p2(mo+1)+"-"+p2(i);const A_=AD(k);let c=0;A_.forEach(t=>{if(S.marks[k+"|"+t.id]=="done")c++});
+const pc=A_.length?Math.round(c/A_.length*100):0,past=k<=td;if(past){tot+=c;den+=A_.length}
 const col=pc>=80?"#16c784":pc>=50?"#ffc83d":"#ff4d5e";
 bars+=`<div class="gc"><div class="gv">${past&&pc?pc:""}</div><div class="gb"><div style="height:${pc}%;background:${col}"></div></div><div class="gn${k==td?" s":""}">${i}</div></div>`}
 const mp=den?Math.round(tot/den*100):0;
@@ -321,12 +320,22 @@ $("dt").onclick=()=>{const n=NW();vy=n.getFullYear();vm=n.getMonth();sel=dk(n);R
 /* ---- Add / edit / delete ---- */
 function cp(v){$("mc").value=v;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("sel",b.dataset.k==v))}
 let ei=null,sel=dk(NW());
-function op(id){ei=id;const t=id&&S.tasks.find(x=>x.id==id);$("mh").textContent=t?tr("tedit"):tr("tnew");$("mn").value=t?t.name:"";$("mh2").value=t?t.hn||"":"";$("mtm").value=t?t.time:"08:00";$("mc").value=t?t.cat:"Deen";cp($("mc").value);$("mdl").style.display=t?"":"none";$("md").hidden=false}
+function op(id){ei=id;const t=id&&S.tasks.find(x=>x.id==id);$("mh").textContent=t?tr("tedit"):tr("tnew");$("mn").value=t?t.name:"";$("mh2").value=t?t.hn||"":"";$("mtm").value=t?t.time:"08:00";$("mc").value=t?t.cat:"Deen";cp($("mc").value);$("mdl").style.display=t?"":"none";dsel=t&&t.days!=="all"?t.days.slice():[0,1,2,3,4,5,6];dcR();wset(t);$("md").hidden=false}
+let dsel=[0,1,2,3,4,5,6];
+function dcR(){$("dch").innerHTML=WS().map((w,i)=>`<button type="button" class="${dsel.includes(i)?"sel":""}" onclick="dtg(${i})">${w}</button>`).join("")}
+function dtg(i){dsel=dsel.includes(i)?dsel.filter(x=>x!=i):dsel.concat(i);dcR()}
+function wset(t){const o=t?!!t.wa:!!S.wa;$("mwa").checked=o;$("mwn").value=S.wa||"";$("mwk").value=S.wk||"";$("mwall").checked=false;$("wab2").style.display=o?"":"none"}
+$("mwa").onchange=()=>{$("wab2").style.display=$("mwa").checked?"":"none"};
 $("nt").onclick=()=>op(null);
 $("mx").onclick=()=>{$("md").hidden=true};
 $("ms").onclick=()=>{if(!ei&&S.tasks.length>=200)return;const n=$("mn").value.trim().slice(0,256),tm=$("mtm").value,hn=$("mh2").value.trim().slice(0,256);if(!n||!tm){toast(tr("need"));return}
-if(ei){const t=S.tasks.find(x=>x.id==ei);t.name=n;t.hn=hn;t.time=fix(tm);t.cat=$("mc").value}else S.tasks.push({id:"t"+Date.now(),name:n,hn,time:fix(tm),cat:$("mc").value,days:"all",order:S.tasks.length});
-sv();R();U();RF();$("md").hidden=true};
+if(!dsel.length){toast(tr("dayn"));return}
+const days=dsel.length==7?"all":dsel.slice().sort(),w=$("mwa").checked,num=waNum($("mwn").value);
+if(w&&!num){toast(tr("wan2"));return}
+if(w){S.wa=num;const kk=$("mwk").value.trim();S.wk=/^[\w-]{1,40}$/.test(kk)?kk:""}
+if(ei){const t=S.tasks.find(x=>x.id==ei);t.name=n;t.hn=hn;t.time=fix(tm);t.cat=$("mc").value;t.days=days;t.wa=w}else S.tasks.push({id:"t"+Date.now(),name:n,hn,time:fix(tm),cat:$("mc").value,days,wa:w,order:S.tasks.length});
+if(w&&$("mwall").checked)S.tasks.forEach(t=>t.wa=true);
+sv();R();U();showUp();RF();$("md").hidden=true};
 $("mdl").onclick=()=>{if(confirm(tr("delq"))){S.tasks=S.tasks.filter(x=>x.id!=ei);sv();R();U();RF();$("md").hidden=true}};
 /* ---- Bulk paste / copy of the whole task list ---- */
 function blOpen(){$("blt").value=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time)||a.order-b.order).map(t=>t.time+" | "+tn(t)+" | "+cn(t.cat)).join("\n");$("blm").hidden=false}
@@ -342,19 +351,28 @@ if(rep&&!confirm(tr("blq")))return;
 const old=S.tasks,used=new Set(),out=rep?[]:old.slice();let i=0,c=0;
 P.forEach(p=>{if(out.length>=200)return;c++;const ex=rep&&old.find(t=>!used.has(t.id)&&(t.name==p.name||(t.hn&&t.hn==p.name)));
 if(ex){used.add(ex.id);out.push(Object.assign({},ex,{time:p.time,cat:p.cat||ex.cat,order:out.length}));return}
-out.push({id:"t"+Date.now()+"_"+(i++),name:p.name,hn:"",time:p.time,cat:p.cat||"Personality",days:"all",order:out.length})});
+out.push({id:"t"+Date.now()+"_"+(i++),name:p.name,hn:"",time:p.time,cat:p.cat||"Personality",days:"all",wa:!!S.wa,order:out.length})});
 S.tasks=out;sv();R();U();showUp();RF();$("blm").hidden=true;toast(tr("blok",{n:c}),3000)}
+/* ---- Default routine: ek tap me saare default kaam jodo ---- */
+function dfAdd(){const have=new Set(S.tasks.map(t=>t.name+"|"+t.time)),A=T.filter(t=>!have.has(t.name+"|"+t.time));
+if(!A.length){toast(tr("dfno"),3000);return}
+if(!confirm(tr("dfq",{n:A.length})))return;
+let i=0;A.forEach(t=>{if(S.tasks.length>=200)return;S.tasks.push({id:"t"+Date.now()+"_"+(i++),name:t.name,hn:t.hn,time:t.time,cat:t.cat,days:"all",wa:!!S.wa,order:S.tasks.length})});
+sv();R();U();showUp();RF();toast(tr("dfok",{n:i}),3000)}
 /* ---- Clock ---- */
 let lr=dk(NW());
 function tick(){const n=NW();$("cb").textContent=n.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:S.fmt=="12"});$("cd").textContent=n.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
 if(dk(n)!=lr){lr=dk(n);sel=lr;vy=n.getFullYear();vm=n.getMonth();R();YR();U();RF()}}
-setInterval(tick,1000);
+setInterval(tick,1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});addEventListener("focus",tick);
 /* ---- Upcoming ---- */
-function nextT(){const n=NW(),nm=n.getHours()*60+n.getMinutes(),A=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time));
-let l=A.filter(x=>mn(x.time)>=nm),tm=false;if(!l.length){l=A;tm=true}return{l:l.slice(0,3),tm,nm,cur:A.filter(x=>mn(x.time)<=nm).pop()}}
+function nextT(){const n=NW(),nm=n.getHours()*60+n.getMinutes(),td=dk(n),srt=a=>a.slice().sort((a,b)=>mn(a.time)-mn(b.time)||a.order-b.order),TD=srt(AD(td));
+let l=TD.filter(x=>mn(x.time)>=nm),tm=0;
+if(!l.length){for(let o=1;o<=7&&!l.length;o++){const d=new Date(n);d.setDate(d.getDate()+o);l=srt(AD(dk(d)));if(l.length)tm=o}}
+return{l:l.slice(0,3),tm,nm,cur:TD.filter(x=>mn(x.time)<=nm).pop()}}
+const dayLbl=o=>{if(!o)return"";if(o==1)return tr("tom");const d=new Date(NW());d.setDate(d.getDate()+o);return d.toLocaleDateString(loc(),{weekday:"short"})+" "};
 function U(){const o=nextT(),t=o.l[0],dk2=x=>S.marks[dk(NW())+"|"+x.id]=="done"?"✔ ":"";if(!t){$("up").innerHTML=tr("none");return}
 const df=mn(t.time)-o.nm;
-$("up").innerHTML=`<small>${tr("up")}</small><span class="big">${o.tm?tr("tom"):""}${fm(t.time)}</span><div>${dk2(t)}${esc(tn(t))}${o.tm?"":df<=0?tr("now"):tr("inm",{n:df})}</div>${o.l.length>1?`<div class="mu" style="margin-top:6px">${o.l.slice(1).map(x=>dk2(x)+fm(x.time)+" · "+esc(tn(x))).join("<br>")}</div>`:""}`}
+$("up").innerHTML=`<small>${tr("up")}</small><span class="big">${dayLbl(o.tm)}${fm(t.time)}</span><div>${dk2(t)}${esc(tn(t))}${o.tm?"":df<=0?tr("now"):tr("inm",{n:df})}</div>${o.l.length>1?`<div class="mu" style="margin-top:6px">${o.l.slice(1).map(x=>dk2(x)+fm(x.time)+" · "+esc(tn(x))).join("<br>")}</div>`:""}`}
 /* ---- Alarm tones: 5 light + 5 loud (volume from settings) ---- */
 let ac;
 const TN=[["sine",.3,[[440,0,.5],[523,.4,.5],[659,.8,.7]]],["sine",.3,[[1047,0,.5],[1319,.3,.7]]],["triangle",.35,[[523,0,.3],[659,.3,.3],[784,.6,.6]]],["sine",.25,[[1568,0,.1],[1976,.15,.1],[1568,.3,.1],[2093,.5,.25]]],["sine",.3,[[880,0,1],[1320,0,1]]],
@@ -366,18 +384,24 @@ function mb(){$("mu").textContent=mu()?tr("snd0"):tr("snd1")}
 $("mu").onclick=()=>{localStorage.setItem("l365m",mu()?"0":"1");mb();if(!mu())beep()};
 /* task name without the " · 10 min" part, for speaking */
 const sn=t=>tn(t).split("·")[0].trim();
+/* ---- WhatsApp: har task ka notification (CallMeBot key ho to apne-aap, warna tap-link) ---- */
+let waLink="";
+function waSend(t,df){if(df>0||!t.wa||!S.wa)return;const tx="⏰ "+fm(t.time)+" · "+tn(t);
+if(S.wk){try{fetch("https://api.callmebot.com/whatsapp.php?phone="+S.wa+"&text="+encodeURIComponent(tx)+"&apikey="+encodeURIComponent(S.wk),{mode:"no-cors",referrerPolicy:"no-referrer"}).catch(()=>{})}catch(e){}return}
+waLink="https://wa.me/"+S.wa+"?text="+encodeURIComponent(tx);toast("📲 "+tr("wat")+" · "+sn(t),9000)}
+$("tt").onclick=()=>{if(waLink){go(waLink);waLink="";$("tt").classList.remove("s")}};
 function ann(t){say(tr("ann",{n:sn(t)}),loc(),1)}
-function ring(t,df){const m=tn(t)+" · "+fm(t.time)+(df>0?" · "+tr("ring",{n:df}):tr("now")),s=mu();toast("⏰ "+m,9000);if(!s){beep();if(df<=0)setTimeout(()=>ann(t),2600);if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}
-if(!LN()&&"Notification"in window&&Notification.permission=="granted"&&navigator.serviceWorker){const nx=nextT().l.filter(x=>x.id!=t.id).slice(0,2).map(x=>fm(x.time)+" · "+tn(x)).join("\n");
-navigator.serviceWorker.ready.then(r=>r.showNotification("⏰ "+fm(t.time)+" · "+tn(t),{body:m+(nx?"\n\n"+nx:""),icon:"icon-192.png",badge:"icon-192.png",vibrate:s?[]:[400,150,400,150,400],silent:s,tag:t.id,renotify:true,requireInteraction:true}))}}
+function ring(t,df){const m=tn(t)+" · "+fm(t.time)+(df>0?" · "+tr("ring",{n:df}):tr("now")),s=mu();toast("⏰ "+m,9000);waSend(t,df);if(!s){beep();if(df<=0)setTimeout(()=>ann(t),2600);if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}
+if(!LN()&&"Notification"in window&&Notification.permission=="granted"&&navigator.serviceWorker){
+navigator.serviceWorker.ready.then(r=>r.showNotification("⏰ "+fm(t.time)+" · "+tn(t),{body:m,icon:"icon-192.png",badge:"icon-192.png",vibrate:s?[]:[400,150,400,150,400],silent:s,tag:t.id,renotify:true,requireInteraction:true}))}}
 function chk(){U();showUp();const n=NW(),nm=n.getHours()*60+n.getMinutes(),d=dk(n);let f={};try{f=JSON.parse(localStorage.getItem("l365n"))||{}}catch(e){}
 if(f.d!=d)f={d,i:[]};
-S.tasks.forEach(t=>{const df=mn(t.time)-nm,k=df>0&&df<=5?t.id+"a":df<=0&&df>-2?t.id+"b":null;if(k&&!f.i.includes(k)){f.i.push(k);if(S.marks[d+"|"+t.id]!="done")ring(t,df)}});
+S.tasks.forEach(t=>{if(!ton(t,d))return;const df=mn(t.time)-nm,k=df>0&&df<=5?t.id+"a":df<=0&&df>-2?t.id+"b":null;if(k&&!f.i.includes(k)){f.i.push(k);if(S.marks[d+"|"+t.id]!="done")ring(t,df)}});
 localStorage.setItem("l365n",JSON.stringify(f))}
 setInterval(chk,20000);document.addEventListener("visibilitychange",chk);
 /* ---- Notifications: persistent "upcoming" + native (Capacitor) scheduling ---- */
 function LN(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications}
-function showUp(){const o=nextT(),t=o.l[0];if(!t)return;const c=o.cur,body="⏰ "+tr("up")+(o.tm?" ("+tr("tom").trim()+")":"")+":\n"+o.l.map(x=>fm(x.time)+" · "+tn(x)).join("\n"),title=c?"▶ "+tr("curl")+" · "+fm(c.time)+" · "+tn(c):"⏰ "+tr("up")+" · "+(o.tm?tr("tom"):"")+fm(t.time),key=title+body,P=LN();
+function showUp(){const o=nextT(),t=o.l[0];if(!t)return;const body=tn(t),title="⏰ "+tr("up")+" · "+dayLbl(o.tm)+fm(t.time),key=title+body,P=LN();
 if(P){if(showUp.k==key)return;showUp.k=key;P.schedule({notifications:[{id:9999,title,body,largeBody:body,channelId:"up",ongoing:true,autoCancel:false,schedule:{at:new Date(Date.now()+1000)}}]}).catch(()=>{});return}
 if(!("Notification"in window)||Notification.permission!="granted"||!navigator.serviceWorker)return;
 navigator.serviceWorker.ready.then(async r=>{const ex=await r.getNotifications({tag:"upcoming"});if(ex.length&&showUp.k==key)return;showUp.k=key;r.showNotification(title,{body,icon:"icon-192.png",badge:"icon-192.png",tag:"upcoming",silent:true,requireInteraction:true})}).catch(()=>{})}
@@ -385,7 +409,7 @@ async function nat(){const P=LN();if(!P)return;try{const pm=await P.requestPermi
 await P.createChannel({id:"up",name:"Upcoming",importance:3,vibration:false});
 for(let i=0;i<10;i++)await P.createChannel({id:"tone"+i,name:TNM[i][0],importance:5,sound:"tone"+i+".wav",vibration:true,visibility:1});
 const pd=await P.getPending();if(pd.notifications.length)await P.cancel(pd);
-const A=[];let id=1;S.tasks.forEach(t=>{const m=mn(t.time);[m-5,m].forEach((x,j)=>{if(x<0)return;A.push({id:id++,title:"⏰ "+fm(t.time),body:tn(t)+(j?tr("now"):" · "+tr("ring",{n:5})),largeBody:tn(t),channelId:"tone"+S.tone,schedule:{on:{hour:Math.floor(x/60),minute:x%60},repeats:true,allowWhileIdle:true}})})});
+const A=[];let id=1;S.tasks.forEach(t=>{const m=mn(t.time),wd=t.days==="all"?[null]:t.days;[m-5,m].forEach((x,j)=>{if(x<0)return;wd.forEach(w=>{if(id>480)return;A.push({id:id++,title:"⏰ "+fm(t.time),body:tn(t)+(j?tr("now"):" · "+tr("ring",{n:5})),largeBody:tn(t),channelId:"tone"+S.tone,schedule:{on:Object.assign(w==null?{}:{weekday:w+1},{hour:Math.floor(x/60),minute:x%60}),repeats:true,allowWhileIdle:true}})})})});
 await P.schedule({notifications:A});showUp.k=""}catch(e){}}
 function nbL(){const ph=S.vl=="phone";$("vb").textContent="🎙 "+(lang=="hi"?"आवाज़ भाषा: "+(ph?"फ़ोन":"ऐप"):"Voice language: "+(ph?"Phone":"App"));$("vb").onclick=()=>{S.vl=S.vl=="phone"?"app":"phone";sv();nbL()};$("cb2").textContent="🧹 "+(lang=="hi"?"आज के टिक हटाएँ":"Clear today's ticks");const g="Notification"in window&&Notification.permission=="granted";$("nb").textContent=(g?"✅ ":"🔔 ")+(lang=="hi"?(g?"नोटिफिकेशन चालू":"नोटिफिकेशन चालू करें"):(g?"Notifications ON":"Enable notifications"))}
 function clrToday(){if(!confirm(lang=="hi"?"आज के सभी ✔/✖ हटा दें?":"Clear all of today's ✔/✖ marks?"))return;const d=dk(NW());Object.keys(S.marks).forEach(k=>{if(k.startsWith(d+"|"))delete S.marks[k]});sv();U();R();showUp();RF();menu(0)}
@@ -393,9 +417,9 @@ function askN(){if(LN())return nat();if(!("Notification"in window)){toast("Not s
 /* ---- Reports: day list → stats (n: 1 today, 7 week, 0 month-to-date, -1 year-to-date) ---- */
 function days(n){const t=NW(),a=[];if(n==1||n==7){for(let i=0;i<n;i++){const d=new Date(t);d.setDate(t.getDate()-i);a.push(dk(d))}}
 else{const s=n==0?new Date(t.getFullYear(),t.getMonth(),1):new Date(t.getFullYear(),0,1);for(let d=new Date(s);d<=t;d.setDate(d.getDate()+1))a.push(dk(d))}return a}
-function stats(n){const ds=days(n),tk=S.tasks;let d=0;
-const pt=tk.map(t=>{const c=ds.filter(k=>S.marks[k+"|"+t.id]=="done").length;d+=c;return{t,p:Math.round(c/ds.length*100)}}).sort((a,b)=>a.p-b.p),T=ds.length*tk.length;
-const cats=CO.map(k=>{const a=tk.filter(x=>x.cat==k);let c=0;a.forEach(t=>ds.forEach(x=>{if(S.marks[x+"|"+t.id]=="done")c++}));const tt=a.length*ds.length;return{k,has:a.length>0,p:tt?Math.round(c/tt*100):0}});
+function stats(n){const ds=days(n),tk=S.tasks;let d=0,T=0;
+const pt=tk.map(t=>{const ad=ds.filter(k=>ton(t,k)),c=ad.filter(k=>S.marks[k+"|"+t.id]=="done").length;d+=c;T+=ad.length;return{t,p:ad.length?Math.round(c/ad.length*100):0}}).sort((a,b)=>a.p-b.p);
+const cats=CO.map(k=>{const a=tk.filter(x=>x.cat==k);let c=0,tt=0;a.forEach(t=>ds.forEach(x=>{if(!ton(t,x))return;tt++;if(S.marks[x+"|"+t.id]=="done")c++}));return{k,has:a.length>0,p:tt?Math.round(c/tt*100):0}});
 return{d,t:T,p:T?Math.round(d/T*100):0,pt,cats}}
 const rate=stats;
 function perTask(){return stats(0).pt}
@@ -472,7 +496,7 @@ function say(t,l2,q){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtt
 if(!q){u.onend=u.onerror=()=>$("mc2").classList.remove("on");$("mc2").classList.add("on")}speechSynthesis.speak(u)}catch(e){}}
 function cmd(c){const old=lang;lang=(VC||loc()).toLowerCase().startsWith("hi")?"hi":"en";try{cmd2(c)}finally{lang=old}}
 /* mic answers only one thing: the task running right now */
-function cmd2(c){const o=nextT(),A=S.tasks.slice().sort((a,b)=>mn(a.time)-mn(b.time)),t=o.cur||A[A.length-1];
+function cmd2(c){const o=nextT(),A=AD(dk(NW())).sort((a,b)=>mn(a.time)-mn(b.time)),t=o.cur||A[A.length-1];
 say(t?tr("vcur",{n:sn(t),t:fm(t.time)}):tr("none"))}
 let sr=null,VC=null;
 function vLang(){return S.vl=="phone"?(navigator.language||"en-US"):loc()}
@@ -487,7 +511,7 @@ $("mc2").classList.add("on");try{r.start()}catch(e){sr=null;$("mc2").classList.r
 go(vLang())}
 /* ---- Calendar export (newline / special char injection blocked) ---- */
 function ics(){const ymd=dk(NW()).replace(/-/g,""),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Life365//EN"];
-S.tasks.forEach(t=>{const nm=tn(t).replace(/[\r\n,;\\]/g," ");L.push("BEGIN:VEVENT","UID:"+t.id+"@life365","DTSTAMP:"+ymd+"T000000","DTSTART:"+ymd+"T"+t.time.replace(":","")+"00","DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:"+nm,"BEGIN:VALARM","TRIGGER:-PT5M","ACTION:DISPLAY","DESCRIPTION:"+nm,"END:VALARM","END:VEVENT")});
+S.tasks.forEach(t=>{const nm=tn(t).replace(/[\r\n,;\\]/g," ");L.push("BEGIN:VEVENT","UID:"+t.id+"@life365","DTSTAMP:"+ymd+"T000000","DTSTART:"+ymd+"T"+t.time.replace(":","")+"00","DURATION:PT15M","RRULE:"+(t.days==="all"?"FREQ=DAILY":"FREQ=WEEKLY;BYDAY="+t.days.map(i=>["SU","MO","TU","WE","TH","FR","SA"][i]).join(",")),"SUMMARY:"+nm,"BEGIN:VALARM","TRIGGER:-PT5M","ACTION:DISPLAY","DESCRIPTION:"+nm,"END:VALARM","END:VEVENT")});
 L.push("END:VCALENDAR");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download="life365-routine.ics";a.click()}
 /* ---- Google Drive backup (automatic after login) ---- */
 let tk,tx=0,tc,bz=0;
